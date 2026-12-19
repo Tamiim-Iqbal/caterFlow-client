@@ -17,10 +17,17 @@
   --popover-foreground: #1c1917;
 
   /* Brand */
-  --primary: #c2410c;
-  --primary-hover: #9a3412;
+  --primary: #ea580c; /* brighter orange, still readable with white text */
+  --primary-hover: #c2410c;
   --primary-foreground: #ffffff;
+  --primary-text: #c2410c; /* orange used as small text/icon on light surfaces */
   --primary-soft: #ffedd5;
+
+  /* Navbar links and hover */
+  --nav-link: #6b5e55;
+  --nav-link-hover: #1c1917;
+  --nav-link-active: #c2410c;
+  --nav-hover: #ffedd5;
 
   --secondary: #14532d;
   --secondary-foreground: #ffffff;
@@ -83,8 +90,14 @@
 
   --primary: #f97316;
   --primary-hover: #fb923c;
-  --primary-foreground: #1c1917; /* dark text keeps contrast on orange */
+  --primary-foreground: #1c1917;
+  --primary-text: #fb923c; /* orange used as small text/icon on dark surfaces */
   --primary-soft: #3b2412;
+
+  --nav-link: #b4c3b8;
+  --nav-link-hover: #fff8f0;
+  --nav-link-active: #fb923c;
+  --nav-hover: #1d422c;
 
   --secondary: #86efac;
   --secondary-foreground: #10261a;
@@ -146,6 +159,11 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-brand-text: var(--primary-text);
+  --color-nav-link: var(--nav-link);
+  --color-nav-link-hover: var(--nav-link-hover);
+  --color-nav-link-active: var(--nav-link-active);
+  --color-nav-hover: var(--nav-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
@@ -191,8 +209,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --shadow-card: var(--shadow-card);
-  --shadow-pop: var(--shadow-pop);
 
   /* Set these from next/font in layout.tsx */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
