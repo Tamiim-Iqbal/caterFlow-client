@@ -3,8 +3,7 @@
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-// import { useRouter, usePathname } from "next/navigation"; // AUTH: swap with this line
-import { usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 
 import {
@@ -20,10 +19,9 @@ import {
     LogOut,
 } from "lucide-react";
 
-// AUTH: uncomment these
-// import { signOut } from "@/lib/auth-client";
-// import { useAuth } from "@/app/context/AuthContext";
-// import toast from "react-hot-toast";
+import { signOut } from "@/lib/auth-client";
+import { useAuth } from "@/app/context/AuthContext";
+import toast from "react-hot-toast";
 
 const navItems = [
     { label: "Home", href: "/" },
@@ -38,13 +36,6 @@ const roleLabel: Record<string, string> = {
     admin: "Admin",
 };
 
-type NavbarUser = {
-    name?: string | null;
-    email?: string | null;
-    image?: string | null;
-    userRole?: string | null; // "customer" | "manager" | "admin"
-};
-
 // Scroll behavior
 const TOP_OFFSET = 10; // at/below this scrollY the navbar is in its normal full-width state
 const HIDE_AFTER = 80; // scrollY after which scrolling down hides the navbar
@@ -52,14 +43,10 @@ const SCROLL_DELTA = 4; // ignore tiny scroll movements
 
 // Main Navbar Content
 function NavbarContent() {
-    // const router = useRouter(); // AUTH: uncomment
+    const router = useRouter();
     const pathname = usePathname();
 
-    // AUTH: uncomment this line and delete the 3 placeholder lines below it
-    // const { user, isPending, isAuthenticated } = useAuth();
-    const user = null as NavbarUser | null; // placeholder (guest)
-    const isPending = false; // placeholder
-    const isAuthenticated = !!user; // placeholder
+    const { user, isPending, isAuthenticated } = useAuth();
 
     const { resolvedTheme, setTheme } = useTheme();
 
@@ -179,39 +166,33 @@ function NavbarContent() {
     }, []);
 
     // Sign Out
-    // AUTH: delete this placeholder and uncomment the real handler below
     const handleSignOut = async () => {
         if (isSigningOut) return;
-        closeMenus();
-    };
 
-    // const handleSignOut = async () => {
-    //     if (isSigningOut) return;
-    //
-    //     try {
-    //         setIsSigningOut(true);
-    //
-    //         const { error } = await signOut();
-    //
-    //         if (error) {
-    //             console.error("Sign out error:", error);
-    //             toast.error(error.message || "Failed to sign out.");
-    //             return;
-    //         }
-    //
-    //         closeMenus();
-    //
-    //         toast.success("Logged out successfully!");
-    //
-    //         router.replace("/");
-    //         router.refresh();
-    //     } catch (error) {
-    //         console.error("Sign out exception:", error);
-    //         toast.error("Something went wrong. Please try again.");
-    //     } finally {
-    //         setIsSigningOut(false);
-    //     }
-    // };
+        try {
+            setIsSigningOut(true);
+
+            const { error } = await signOut();
+
+            if (error) {
+                console.error("Sign out error:", error);
+                toast.error(error.message || "Failed to sign out.");
+                return;
+            }
+
+            closeMenus();
+
+            toast.success("Logged out successfully!");
+
+            router.replace("/");
+            router.refresh();
+        } catch (error) {
+            console.error("Sign out exception:", error);
+            toast.error("Something went wrong. Please try again.");
+        } finally {
+            setIsSigningOut(false);
+        }
+    };
 
     // Never hide the navbar while a menu is open
     const shouldHide = isHidden && !isMobileMenuOpen && !isProfileOpen;
@@ -393,13 +374,13 @@ function NavbarContent() {
 
                                                 {/* Profile */}
                                                 <Link
-                                                    href={`/dashboard/${role}/profile`}
+                                                    href={`/dashboard/update-profile`}
                                                     prefetch={false}
                                                     onClick={closeMenus}
                                                     className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
                                                 >
                                                     <UserRound className="h-4 w-4 text-muted-foreground" />
-                                                    My Profile
+                                                    Update Profile
                                                 </Link>
 
                                                 <div className="my-1 border-t border-border" />
@@ -422,7 +403,7 @@ function NavbarContent() {
                                     /* Desktop Authentication Links */
                                     <div className="hidden items-center gap-2 lg:flex">
                                         <Link
-                                            href="/login"
+                                            href="/signin"
                                             prefetch={false}
                                             className="inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-muted"
                                         >
@@ -574,7 +555,7 @@ function NavbarContent() {
                                 {mounted && !isPending && (!isAuthenticated || !user) && (
                                     <div className="grid grid-cols-2 gap-2 border-t border-border pt-4">
                                         <Link
-                                            href="/login"
+                                            href="/signin"
                                             prefetch={false}
                                             onClick={closeMenus}
                                             className="flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
@@ -583,7 +564,7 @@ function NavbarContent() {
                                         </Link>
 
                                         <Link
-                                            href="/register"
+                                            href="/signup"
                                             prefetch={false}
                                             onClick={closeMenus}
                                             className="flex items-center justify-center rounded-lg border border-transparent bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover dark:text-stone-900"
