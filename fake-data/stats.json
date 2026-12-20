@@ -1,0 +1,44 @@
+[
+  {
+    "_id": "t_001",
+    "name": "Nusrat Jahan",
+    "event": "Wedding, 220 guests",
+    "rating": 5,
+    "text": "I saw every dish and the per-person price before I booked. No back-and-forth, no surprises on the day."
+  },
+  {
+    "_id": "t_002",
+    "name": "Tanvir Ahmed",
+    "event": "Office annual dinner",
+    "rating": 5,
+    "text": "We paid only after the dinner was over. That alone made us trust the caterer from the first request."
+  },
+  {
+    "_id": "t_003",
+    "name": "Farhana Islam",
+    "event": "Birthday party, 60 guests",
+    "rating": 4,
+    "text": "Picked a package in ten minutes. The status updates told me exactly when the team started preparing."
+  },
+  {
+    "_id": "t_004",
+    "name": "Rafiq Hasan",
+    "event": "Family gathering",
+    "rating": 5,
+    "text": "Comparing menus side by side saved me a week of phone calls."
+  },
+  {
+    "_id": "t_005",
+    "name": "Mim Chowdhury",
+    "event": "Corporate lunch, 80 boxes",
+    "rating": 5,
+    "text": "Booking, tracking and payment all lived in one place. Our finance team loved the clear total."
+  },
+  {
+    "_id": "t_006",
+    "name": "Sabbir Khan",
+    "event": "Outdoor reception",
+    "rating": 4,
+    "text": "The grill setup arrived early and the manager kept the booking status up to date."
+  }
+]

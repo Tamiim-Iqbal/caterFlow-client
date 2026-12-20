@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "pkg_001",
+    "name": "Royal Wedding Feast",
+    "shortDescription": "Seven-course banquet with live kacchi station, roast and dessert table.",
+    "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
+    "category": "Wedding Catering",
+    "pricePerPerson": 850,
+    "minGuests": 100,
+    "featured": true
+  },
+  {
+    "_id": "pkg_002",
+    "name": "Birthday Celebration Spread",
+    "shortDescription": "Kid-friendly mains, party snacks, cake table and fresh juices.",
+    "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80",
+    "category": "Birthday Party Catering",
+    "pricePerPerson": 500,
+    "minGuests": 30,
+    "featured": true
+  },
+  {
+    "_id": "pkg_003",
+    "name": "Corporate Lunch Box",
+    "shortDescription": "Individually boxed lunches with a rice, curry and salad option.",
+    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+    "category": "Corporate Catering",
+    "pricePerPerson": 380,
+    "minGuests": 20,
+    "featured": true
+  },
+  {
+    "_id": "pkg_004",
+    "name": "Garden Grill Night",
+    "shortDescription": "Charcoal grill, skewers and sides, set up and served on site.",
+    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80",
+    "category": "Outdoor Event Catering",
+    "pricePerPerson": 620,
+    "minGuests": 40,
+    "featured": true
+  },
+  {
+    "_id": "pkg_005",
+    "name": "Family Gathering Platter",
+    "shortDescription": "Shared platters of home-style favourites for a long table.",
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80",
+    "category": "Family Gathering Catering",
+    "pricePerPerson": 420,
+    "minGuests": 15,
+    "featured": true
+  },
+  {
+    "_id": "pkg_006",
+    "name": "Executive Buffet",
+    "shortDescription": "Full hot buffet with live counters for conferences and board events.",
+    "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+    "category": "Corporate Catering",
+    "pricePerPerson": 720,
+    "minGuests": 50,
+    "featured": true
+  }
+]

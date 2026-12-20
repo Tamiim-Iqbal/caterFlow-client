@@ -1,152 +1,83 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-/* Dark mode is toggled with a `.dark` class on <html> (next-themes: attribute="class") */
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------
-   CaterFlow theme: Saffron & Forest
-   ------------------------------------------------------------------ */
-
+/* ───────── Light theme: pale celery paper, burnt-saffron primary ───────── */
 :root {
-  /* Surfaces */
-  --background: #fff8f0;
-  --foreground: #1c1917;
+  --background: #f6f8f3;
+  --foreground: #14201b;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #14201b;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
+  --popover-foreground: #14201b;
 
-  /* Brand */
-  --primary: #ea580c; /* brighter orange, still readable with white text */
-  --primary-hover: #c2410c;
-  --primary-foreground: #ffffff;
-  --primary-text: #c2410c; /* orange used as small text/icon on light surfaces */
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
   --primary-soft: #ffedd5;
+  --primary-foreground: #ffffff;
+  --brand-text: #9a3412;
 
-  /* Navbar links and hover */
-  --nav-link: #6b5e55;
-  --nav-link-hover: #1c1917;
-  --nav-link-active: #c2410c;
-  --nav-hover: #ffedd5;
+  --secondary: #e3eee6;
+  --secondary-foreground: #0f3d2e;
+  --muted: #e9eee6;
+  --muted-foreground: #55655d;
+  --accent: #0f3d2e;
+  --accent-foreground: #f1f5ee;
 
-  --secondary: #14532d;
-  --secondary-foreground: #ffffff;
-
-  --accent: #f59e0b; /* icons, stars, badges only (not text) */
-  --accent-foreground: #1c1917;
-
-  /* Neutrals */
-  --muted: #f5ebdf;
-  --muted-foreground: #6b5e55;
-  --body: #44403c;
-  --border: #eadfd3;
-  --input: #eadfd3;
+  --border: #d9e1d6;
+  --input: #d9e1d6;
   --ring: #c2410c;
 
-  /* Dashboard / footer */
-  --sidebar: #10261a;
-  --sidebar-foreground: #fff8f0;
-  --sidebar-muted: #a7b8ab;
-  --sidebar-active: #1d4a31;
-  --sidebar-border: #1f3a2a;
-
-  /* Status: text color + tint background */
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
-  --danger: #b91c1c;
+  --destructive: #dc2626;
+  --danger: #dc2626;
   --danger-soft: #fee2e2;
-  --info: #1d4ed8;
-  --info-soft: #dbeafe;
-  --preparation: #7c3aed;
-  --preparation-soft: #ede9fe;
-  --progress: #0f766e;
-  --progress-soft: #ccfbf1;
-  --neutral-status: #57534e;
-  --neutral-status-soft: #e7e5e4;
 
-  /* Charts */
-  --chart-1: #c2410c;
-  --chart-2: #166534;
-  --chart-3: #f59e0b;
-  --chart-4: #0f766e;
-  --chart-5: #7c2d12;
-  --chart-6: #a8a29e;
+  /* Brand constants (same in both themes) */
+  --pine: #0a2a20;
+  --pine-deep: #061a14;
+  --saffron: #fbbf24;
 
-  /* Shape and elevation */
-  --radius: 0.625rem;
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.05);
-  --shadow-pop: 0 8px 24px rgb(28 25 23 / 0.12);
+  --radius: 0.9rem;
+  --shadow-pop: 0 18px 50px -18px rgba(10, 42, 32, 0.35);
+  --outline: rgb(15 61 46 / 0.16);
 }
 
+/* ───────── Dark theme: deep emerald-black, amber primary ───────── */
 .dark {
-  --background: #10261a;
-  --foreground: #fff8f0;
-  --card: #173524;
-  --card-foreground: #fff8f0;
-  --popover: #173524;
-  --popover-foreground: #fff8f0;
+  --background: #06120e;
+  --foreground: #f1f5ee;
+  --card: #0d1f18;
+  --card-foreground: #f1f5ee;
+  --popover: #0d1f18;
+  --popover-foreground: #f1f5ee;
 
-  --primary: #f97316;
-  --primary-hover: #fb923c;
+  --primary: #fbbf24;
+  --primary-hover: #f59e0b;
+  --primary-soft: rgba(251, 191, 36, 0.14);
   --primary-foreground: #1c1917;
-  --primary-text: #fb923c; /* orange used as small text/icon on dark surfaces */
-  --primary-soft: #3b2412;
+  --brand-text: #fcd34d;
 
-  --nav-link: #b4c3b8;
-  --nav-link-hover: #fff8f0;
-  --nav-link-active: #fb923c;
-  --nav-hover: #1d422c;
-
-  --secondary: #86efac;
-  --secondary-foreground: #10261a;
-
+  --secondary: #12281f;
+  --secondary-foreground: #e3eee6;
+  --muted: #12281f;
+  --muted-foreground: #9db3a7;
   --accent: #fbbf24;
   --accent-foreground: #1c1917;
 
-  --muted: #1d422c;
-  --muted-foreground: #b4c3b8;
-  --body: #dfe7e0;
-  --border: #2a4f3a;
-  --input: #2a4f3a;
-  --ring: #f97316;
+  --border: #1e3a2e;
+  --input: #1e3a2e;
+  --ring: #fbbf24;
 
-  --sidebar: #0b1d13;
-  --sidebar-foreground: #fff8f0;
-  --sidebar-muted: #93a79a;
-  --sidebar-active: #173524;
-  --sidebar-border: #1a3324;
-
-  --success: #4ade80;
-  --success-soft: #14341f;
-  --warning: #fbbf24;
-  --warning-soft: #3a2c0c;
   --danger: #f87171;
-  --danger-soft: #3d1717;
-  --info: #60a5fa;
-  --info-soft: #14284a;
-  --preparation: #a78bfa;
-  --preparation-soft: #2a1f4d;
-  --progress: #2dd4bf;
-  --progress-soft: #0f3a36;
-  --neutral-status: #d6d3d1;
-  --neutral-status-soft: #34302d;
+  --danger-soft: rgba(248, 113, 113, 0.14);
 
-  --chart-1: #f97316;
-  --chart-2: #4ade80;
-  --chart-3: #fbbf24;
-  --chart-4: #2dd4bf;
-  --chart-5: #fb923c;
-  --chart-6: #a8a29e;
-
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.25);
-  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
+  --pine: #0b2c21;
+  --pine-deep: #061a14;
+  --shadow-pop: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
+  --outline: rgb(255 255 255 / 0.16);
 }
 
-/* ------------------------------------------------------------------
-   Expose variables as Tailwind utilities (bg-primary, text-muted-foreground ...)
-   ------------------------------------------------------------------ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -154,234 +85,161 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
-  --color-brand-text: var(--primary-text);
-  --color-nav-link: var(--nav-link);
-  --color-nav-link-hover: var(--nav-link-hover);
-  --color-nav-link-active: var(--nav-link-active);
-  --color-nav-hover: var(--nav-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-text: var(--brand-text);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-body: var(--body);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-muted: var(--sidebar-muted);
-  --color-sidebar-active: var(--sidebar-active);
-  --color-sidebar-border: var(--sidebar-border);
-
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
-  --color-preparation: var(--preparation);
-  --color-preparation-soft: var(--preparation-soft);
-  --color-progress: var(--progress);
-  --color-progress-soft: var(--progress-soft);
-  --color-neutral-status: var(--neutral-status);
-  --color-neutral-status-soft: var(--neutral-status-soft);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-saffron: var(--saffron);
 
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-chart-6: var(--chart-6);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), var(--font-body), sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-
-  /* Set these from next/font in layout.tsx */
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-display), ui-serif, Georgia, serif;
 }
 
-/* ------------------------------------------------------------------
-   Base styles
-   ------------------------------------------------------------------ */
 @layer base {
   * {
     border-color: var(--border);
   }
+}
 
-  html {
-    scroll-behavior: smooth;
-    color-scheme: light;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--saffron);
+  color: #1c1917;
+}
+
+@layer utilities {
+  .section-container {
+    @apply mx-auto w-[92%] max-w-7xl;
   }
 
-  html.dark {
-    color-scheme: dark;
+  /* Hollow display type that follows the theme (hero) */
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--outline);
+  }
+  /* Hollow display type for panels that are dark in both themes (footer) */
+  .outline-text-inverse {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.16);
   }
 
-  body {
-    background-color: var(--background);
-    color: var(--body);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  /* Faint dot grid on the dark panels */
+  .dot-grid {
+    background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+    background-size: 26px 26px;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    color: var(--foreground);
-    font-family: var(--font-heading);
-    letter-spacing: -0.01em;
+  /* Cursor-following glow on a card (set --mx / --my from JS) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
   }
-
-  ::selection {
-    background: var(--primary-soft);
-    color: var(--foreground);
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(251 191 36 / 0.22),
+      transparent 65%
+    );
   }
-
-  /* Visible keyboard focus */
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  .spotlight:hover::before {
+    opacity: 1;
   }
 }
 
-/* ------------------------------------------------------------------
-   Shared components (same style everywhere)
-   ------------------------------------------------------------------ */
-@layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: var(--radius);
-    padding: 0.625rem 1.25rem;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    cursor: pointer;
+/* ───────── Marquee ───────── */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  gap: var(--gap, 2rem);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  gap: var(--gap, 2rem);
+  align-items: center;
+  animation: marquee var(--dur, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% - var(--gap, 2rem)));
   }
-  .btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+}
 
-  .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
   }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-  }
+}
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--muted) 30%,
+    color-mix(in oklab, var(--muted), var(--foreground) 8%) 50%,
+    var(--muted) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
 
-  .btn-outline {
-    border: 1.5px solid var(--secondary);
-    color: var(--secondary);
-    background: transparent;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .btn-outline:hover:not(:disabled) {
-    background: var(--muted);
-  }
-
-  .btn-danger {
-    background: var(--danger);
-    color: #ffffff;
-  }
-
-  .card {
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-
-  .input {
-    width: 100%;
-    background: var(--card);
-    color: var(--foreground);
-    border: 1px solid var(--input);
-    border-radius: var(--radius);
-    padding: 0.625rem 0.875rem;
-  }
-  .input::placeholder {
-    color: var(--muted-foreground);
-  }
-  .input:focus {
-    outline: 2px solid var(--ring);
-    outline-offset: 0;
-    border-color: var(--ring);
-  }
-
-  /* Status badges: booking and payment status */
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 999px;
-    padding: 0.125rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  .badge-pending,
-  .badge-awaiting-payment {
-    background: var(--warning-soft);
-    color: var(--warning);
-  }
-  .badge-confirmed {
-    background: var(--info-soft);
-    color: var(--info);
-  }
-  .badge-preparation {
-    background: var(--preparation-soft);
-    color: var(--preparation);
-  }
-  .badge-in-progress {
-    background: var(--progress-soft);
-    color: var(--progress);
-  }
-  .badge-completed,
-  .badge-paid {
-    background: var(--success-soft);
-    color: var(--success);
-  }
-  .badge-rejected,
-  .badge-failed {
-    background: var(--danger-soft);
-    color: var(--danger);
-  }
-  .badge-cancelled,
-  .badge-refunded {
-    background: var(--neutral-status-soft);
-    color: var(--neutral-status);
+  .marquee-track,
+  .skeleton {
+    animation: none;
   }
 }

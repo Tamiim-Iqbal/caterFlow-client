@@ -231,7 +231,7 @@ function NavbarContent() {
                     className={`mx-auto border backdrop-blur-xl transition-all duration-300 ease-out ${isScrolled
                         ? `mt-3 w-[96%] max-w-5xl border-border bg-background/80 shadow-(--shadow-pop) ${isMobileMenuOpen ? "rounded-3xl" : "rounded-full"
                         }`
-                        : "mt-0 w-full max-w-[100vw] rounded-none border-transparent bg-background/85"
+                        : "mt-0 w-full max-w-[100vw] rounded-none border-transparent bg-background/85 shadow-none"
                         }`}
                 >
                     <div
@@ -470,7 +470,7 @@ function NavbarContent() {
                             }`}
                     >
                         <div className="overflow-hidden">
-                            <div className="mx-auto w-[92%] space-y-3 border-t border-border pb-5 pt-3">
+                            <div className={`mx-auto w-[92%] space-y-3 pb-5 pt-3 ${isScrolled ? "border-t border-border" : ""}`}>
 
                                 {/* Mobile Navigation Links */}
                                 <nav className="flex flex-col gap-1">
