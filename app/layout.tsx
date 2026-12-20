@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AppToaster } from "@/components/app-toaster"
 import { cn } from "@/lib/utils"
 
 const display = Bricolage_Grotesque({
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           {children}
+          <AppToaster />
         </ThemeProvider>
       </body>
     </html>

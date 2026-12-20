@@ -430,7 +430,7 @@ function NavbarContent() {
                                         </Link>
 
                                         <Link
-                                            href="/register"
+                                            href="/signup"
                                             prefetch={false}
                                             className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary-hover dark:text-stone-900"
                                         >
