@@ -6,7 +6,7 @@ import { FacebookIcon, InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from "@
 // Quick Links
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Catering Services", href: "/packages" },
+  { label: "Catering Packages", href: "/packages" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ]

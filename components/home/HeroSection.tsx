@@ -121,7 +121,7 @@ export default function HeroSection({ categories }: { categories: Category[] }) 
               href="/packages"
               className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover hover:shadow-xl"
             >
-              Explore Catering Services
+              Explore Catering Packages
               <span className="flex size-9 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-300 group-hover:-rotate-45">
                 <ArrowRight size={17} />
               </span>

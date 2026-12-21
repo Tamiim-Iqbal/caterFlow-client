@@ -25,7 +25,7 @@ import toast from "react-hot-toast";
 
 const navItems = [
     { label: "Home", href: "/" },
-    { label: "Catering Services", href: "/packages" },
+    { label: "Catering Packages", href: "/packages" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
 ];
