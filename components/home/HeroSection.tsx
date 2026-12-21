@@ -127,8 +127,8 @@ export default function HeroSection({ categories }: { categories: Category[] }) 
               </span>
             </Link>
             <Link
-              href="/register"
-              className="inline-flex h-12 items-center rounded-full border-2 border-foreground/80 px-6 text-sm font-bold transition hover:bg-foreground hover:text-background"
+              href="/signup"
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 px-6 text-sm font-bold transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
             >
               Become a Catering Partner
             </Link>

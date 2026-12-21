@@ -1,3 +1,4 @@
+
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, ShieldCheck, UtensilsCrossed } from "lucide-react"
@@ -24,30 +25,35 @@ export default function AboutHero() {
 
           <Reveal delay={0.08}>
             <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] sm:text-7xl">
-              Catering for every event, <span className="text-primary">without the chaos.</span>
+              Catering for every event,{" "}
+              <span className="text-primary">
+                without the chaos.
+              </span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              CaterFlow connects people planning events with verified caterers. Browse fixed-price
-              packages, book in minutes and pay after the service is delivered.
+              CaterFlow connects people planning events with verified
+              caterers. Browse fixed-price packages, book in minutes and
+              pay after the service is delivered.
             </p>
           </Reveal>
 
           <Reveal delay={0.24} className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/packages"
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover hover:shadow-xl"
+              className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-colors duration-300 hover:bg-primary-hover hover:shadow-xl"
             >
               Explore Catering Packages
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-300 group-hover:-rotate-45">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-300 group-hover:-rotate-45">
                 <ArrowRight size={17} />
               </span>
             </Link>
+
             <Link
               href="/signup"
-              className="inline-flex h-12 items-center rounded-full border-2 border-foreground/80 px-6 text-sm font-bold transition hover:bg-foreground hover:text-background"
+              className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 px-6 text-sm font-bold transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
             >
               Become a Catering Partner
             </Link>
@@ -93,9 +99,14 @@ export default function AboutHero() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <ShieldCheck size={20} />
               </span>
+
               <div>
-                <p className="text-sm font-bold leading-tight">Verified partners</p>
-                <p className="text-xs text-muted-foreground">Approved by our admin team</p>
+                <p className="text-sm font-bold leading-tight">
+                  Verified partners
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Approved by our admin team
+                </p>
               </div>
             </div>
           </div>
