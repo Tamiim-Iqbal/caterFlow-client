@@ -1,4 +1,3 @@
-import packages from "@/fake-data/packages.json"
 import categories from "@/fake-data/categories.json"
 import testimonials from "@/fake-data/testimonials.json"
 import type {
@@ -19,12 +18,6 @@ import type {
 // Fake latency so the loading skeleton is visible. Delete with the fake data.
 const wait = (ms = 600) => new Promise((r) => setTimeout(r, ms))
 
-export async function getFeaturedPackages(): Promise<CateringPackage[]> {
-  // TODO(API): const res = await fetch(`${API_URL}/packages?featured=true&limit=6`, { next: { revalidate: 60 } })
-  //            if (!res.ok) throw new Error("Failed to load packages"); return res.json()
-  await wait()
-  return (packages as CateringPackage[]).filter((p) => p.featured).slice(0, 6)
-}
 
 export async function getCategories(): Promise<Category[]> {
   // TODO(API): fetch(`${API_URL}/categories`, { next: { revalidate: 300 } })

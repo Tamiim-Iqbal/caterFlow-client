@@ -3,7 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowUpRight, SearchX, Users } from "lucide-react"
 
-import { getFeaturedPackages } from "@/lib/api/home"
+import { getFeaturedPackages } from "@/lib/api/home/featuredPackages"
 
 async function FeaturedPackages() {
   const packages = await getFeaturedPackages()
@@ -42,18 +42,24 @@ async function FeaturedPackages() {
 
           <div className="flex flex-1 flex-col p-6">
             <h3 className="text-xl font-bold">{p.name}</h3>
-            <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{p.shortDescription}</p>
+            <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
+              {p.shortDescription}
+            </p>
 
             <div className="mt-auto flex items-end justify-between gap-3 pt-6">
               <div>
                 <p className="font-heading text-2xl font-extrabold">
                   ৳{p.pricePerPerson.toLocaleString("en-US")}
-                  <span className="ml-1 text-xs font-medium text-muted-foreground">per person</span>
+                  <span className="ml-1 text-xs font-medium text-muted-foreground">
+                    per person
+                  </span>
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Users size={14} aria-hidden /> Min. {p.minGuests} guests
+                  <Users size={14} aria-hidden />
+                  Min. {p.minGuests} guests
                 </p>
               </div>
+
               <Link
                 href={`/packages/${p._id}`}
                 className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
@@ -70,9 +76,16 @@ async function FeaturedPackages() {
 
 function PackagesSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading packages">
+    <div
+      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      aria-busy="true"
+      aria-label="Loading packages"
+    >
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="overflow-hidden rounded-3xl border border-border bg-card">
+        <div
+          key={i}
+          className="overflow-hidden rounded-3xl border border-border bg-card"
+        >
           <div className="skeleton aspect-[4/3]" />
           <div className="space-y-3 p-6">
             <div className="skeleton h-6 w-2/3 rounded-md" />
@@ -90,7 +103,10 @@ export default function PackagesSection() {
   return (
     <section className="section-container pb-20 sm:pb-28">
       <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-        <h2 className="max-w-xl text-4xl font-extrabold sm:text-6xl">Featured catering packages</h2>
+        <h2 className="max-w-xl text-4xl font-extrabold sm:text-6xl">
+          Featured catering packages
+        </h2>
+
         <Link
           href="/packages"
           className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition hover:bg-muted"
