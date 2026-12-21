@@ -44,9 +44,6 @@ export default function WhyChooseUs() {
             <h2 className="max-w-xl text-4xl font-extrabold text-stone-900 sm:text-6xl dark:text-white">
               Why choose CaterFlow?
             </h2>
-            <p className="max-w-sm text-lg text-stone-700 dark:text-white/70">
-              Planning an event has enough moving parts. The catering should not be one of them.
-            </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:auto-rows-[13rem] lg:grid-cols-4">
