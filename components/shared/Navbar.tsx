@@ -27,7 +27,7 @@ const navItems = [
     { label: "Home", href: "/" },
     { label: "Catering Packages", href: "/packages" },
     { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Contact", href: "/#footer" },
 ];
 
 const roleLabel: Record<string, string> = {
@@ -230,6 +230,9 @@ function NavbarContent() {
 
                                     if (window.location.pathname === "/") {
                                         e.preventDefault();
+
+                                        // Remove #footer from URL
+                                        window.history.replaceState(null, "", "/");
 
                                         window.scrollTo({
                                             top: 0,

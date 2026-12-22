@@ -32,7 +32,7 @@ const linkClass = "transition hover:text-saffron"
 
 export default function Footer() {
   return (
-    <footer className="mt-auto px-2 pb-2 sm:px-4">
+    <footer id="footer" className="mt-auto px-2 pb-2 sm:px-4">
       <div className="relative isolate overflow-hidden rounded-[1.5rem] bg-pine-deep text-white sm:rounded-[2rem]">
         <span
           aria-hidden
