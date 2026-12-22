@@ -4,7 +4,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import { SearchX } from "lucide-react"
 import type { Category } from "@/types/category"
 
 export default function CategoriesSection({
@@ -14,7 +14,29 @@ export default function CategoriesSection({
 }) {
   const [active, setActive] = useState(0)
 
-  if (!categories.length) return null
+  if (!categories.length) {
+    return (
+      <section className="section-container pt-20 pb-20 sm:pb-35">
+        <div className="mb-10">
+          <h2 className="max-w-xl text-4xl font-extrabold sm:text-6xl">
+            <span className="text-primary">Popular</span> categories
+          </h2>
+        </div>
+
+        <div className="flex flex-col items-center rounded-3xl border border-dashed border-border py-16 text-center">
+          <SearchX className="size-10 text-muted-foreground" aria-hidden />
+
+          <h3 className="mt-4 text-xl font-bold">
+            No categories yet
+          </h3>
+
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+            Catering categories are being added. Check back soon.
+          </p>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="section-container pt-20 pb-20 sm:pb-35">

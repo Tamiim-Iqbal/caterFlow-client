@@ -1,13 +1,14 @@
+
 "use client"
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Star } from "lucide-react"
+import { SearchX, Star } from "lucide-react"
 
 import type { Testimonial } from "@/types/testimonial"
 
-const SLIDE_DURATION = 1600 // slide animation er speed (ms)
-const SLIDE_DELAY = 6000 // koto khon por por slide hobe (ms)
+const SLIDE_DURATION = 1600
+const SLIDE_DELAY = 6000
 
 function Card({
   t,
@@ -27,7 +28,6 @@ function Card({
     .slice(0, 2)
     .join("")
 
-  // text 3 line er beshi kina check kore
   useEffect(() => {
     const el = textRef.current
     if (!el || expanded) return
@@ -42,14 +42,11 @@ function Card({
   }, [t.text, expanded])
 
   return (
-    <figure className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card px-4 pb-2 pt-4 shadow-sm transition-all duration-700 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 sm:px-6 sm:pb-3 sm:pt-6">
-      {/* Animated glow */}
+    <figure className="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card px-4 pb-2 pt-4 shadow-sm transition-all duration-700 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
       <div className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-primary/[0.07] blur-3xl transition-all duration-1000 group-hover:scale-150 group-hover:bg-primary/15" />
 
-      {/* Bottom gradient */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/[0.03] to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
-      {/* Rating and quote */}
       <div className="relative mb-3 flex items-center justify-between">
         <div
           className="flex gap-0.5 text-amber-500 sm:gap-1"
@@ -73,7 +70,6 @@ function Card({
         </span>
       </div>
 
-      {/* Testimonial: mb-1 = divider er upor er gap */}
       <div className="relative mb-1 min-h-[3.75rem] sm:min-h-[4.5rem]">
         <blockquote
           ref={textRef}
@@ -85,7 +81,6 @@ function Card({
         </blockquote>
       </div>
 
-      {/* Customer information */}
       <figcaption className="relative flex min-w-0 items-center gap-2 border-t border-border/60 pt-2 sm:gap-3 sm:pt-2.5">
         {t.image ? (
           <Image
@@ -111,7 +106,6 @@ function Card({
         </span>
       </figcaption>
 
-      {/* View more: button na thakleo card er height same thakbe */}
       <div className="relative mt-1 flex h-4 justify-end">
         {isLong && (
           <button
@@ -182,76 +176,92 @@ export default function TestimonialsSection({
     return () => clearInterval(interval)
   }, [canSlide, testimonials.length, paused, expandedKey])
 
-  if (!testimonials.length) return null
-
-  const items = canSlide
-    ? [...testimonials, ...testimonials, ...testimonials]
-    : testimonials
-
   return (
     <section className="overflow-hidden py-20 sm:py-28">
-      {/* Section heading */}
       <div className="section-container mb-12">
         <h2 className="max-w-2xl text-4xl font-extrabold sm:text-6xl">
           What our customers say
         </h2>
       </div>
 
-      {/* Testimonials slider */}
-      <div
-        ref={viewportRef}
-        className="section-container overflow-hidden py-3"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setPaused(false)
-          }
-        }}
-      >
-        <div
-          className="flex items-start gap-2 sm:gap-4"
-          style={{
-            transform: `translate3d(-${index * step}px, 0, 0)`,
-            transition: animate
-              ? `transform ${SLIDE_DURATION}ms cubic-bezier(0.45, 0, 0.2, 1)`
-              : "none",
-          }}
-          onTransitionEnd={(e) => {
-            // card er hover transition ignore korbe
-            if (e.target !== e.currentTarget) return
+      {!testimonials.length ? (
+        <div className="section-container">
+          <div className="flex flex-col items-center rounded-3xl border border-dashed border-border py-16 text-center">
+            <SearchX
+              className="size-10 text-muted-foreground"
+              aria-hidden
+            />
 
-            if (index >= testimonials.length) {
-              setAnimate(false)
-              setIndex(index - testimonials.length)
-              setExpandedKey(null)
+            <h3 className="mt-4 text-xl font-bold">
+              No testimonials yet
+            </h3>
+
+            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+              Customer reviews are coming soon. Check back later to
+              hear what our customers have to say.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div
+          ref={viewportRef}
+          className="section-container overflow-hidden py-3"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setPaused(false)
             }
           }}
         >
-          {items.map((t, i) => {
-            const key = `${t._id}-${i}`
+          <div
+            className="flex items-start gap-2 sm:gap-4"
+            style={{
+              transform: `translate3d(-${index * step}px, 0, 0)`,
+              transition: animate
+                ? `transform ${SLIDE_DURATION}ms cubic-bezier(0.45, 0, 0.2, 1)`
+                : "none",
+            }}
+            onTransitionEnd={(e) => {
+              if (e.target !== e.currentTarget) return
 
-            return (
-              <div
-                key={key}
-                className="min-w-0 shrink-0"
-                style={{
-                  width: step ? `${step - gap}px` : "calc((100% - 16px) / 3)",
-                }}
-              >
-                <Card
-                  t={t}
-                  expanded={expandedKey === key}
-                  onToggle={() =>
-                    setExpandedKey(expandedKey === key ? null : key)
-                  }
-                />
-              </div>
-            )
-          })}
+              if (index >= testimonials.length) {
+                setAnimate(false)
+                setIndex(index - testimonials.length)
+                setExpandedKey(null)
+              }
+            }}
+          >
+            {(canSlide
+              ? [...testimonials, ...testimonials, ...testimonials]
+              : testimonials
+            ).map((t, i) => {
+              const key = `${t._id}-${i}`
+
+              return (
+                <div
+                  key={key}
+                  className="min-w-0 shrink-0"
+                  style={{
+                    width: step
+                      ? `${step - gap}px`
+                      : "calc((100% - 16px) / 3)",
+                  }}
+                >
+                  <Card
+                    t={t}
+                    expanded={expandedKey === key}
+                    onToggle={() =>
+                      setExpandedKey(expandedKey === key ? null : key)
+                    }
+                  />
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }

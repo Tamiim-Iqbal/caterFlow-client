@@ -100,9 +100,6 @@ function NavbarContent() {
     };
 
     // Scroll Detection
-    // top            -> normal full-width navbar
-    // scroll down    -> navbar hides
-    // scroll up      -> navbar shows as a compact floating pill
     useEffect(() => {
         const handleScroll = () => {
             const y = window.scrollY;
@@ -197,6 +194,9 @@ function NavbarContent() {
     // Never hide the navbar while a menu is open
     const shouldHide = isHidden && !isMobileMenuOpen && !isProfileOpen;
 
+    // Pill shape after scrolling or while the mobile menu is open
+    const isPill = isScrolled || isMobileMenuOpen;
+
     return (
         <>
             {/* Keeps page content below the fixed navbar */}
@@ -209,14 +209,13 @@ function NavbarContent() {
             >
                 {/* Shell: full-width bar at the top, floating pill after scrolling */}
                 <div
-                    className={`mx-auto border backdrop-blur-xl transition-all duration-300 ease-out ${isScrolled
-                        ? `mt-3 w-[96%] max-w-5xl border-border bg-background/80 shadow-(--shadow-pop) ${isMobileMenuOpen ? "rounded-3xl" : "rounded-full"
-                        }`
+                    className={`mx-auto border backdrop-blur-xl transition-all duration-300 ease-out ${isPill
+                        ? "mt-3 w-[96%] max-w-5xl rounded-full border-border bg-background/90 shadow-(--shadow-pop)"
                         : "mt-0 w-full max-w-[100vw] rounded-none border-transparent bg-background/85 shadow-none"
                         }`}
                 >
                     <div
-                        className={`mx-auto transition-all duration-300 ease-out ${isScrolled ? "w-[94%]" : "w-[92%] xl:w-[80%]"
+                        className={`mx-auto transition-all duration-300 ease-out ${isPill ? "w-[92%]" : "w-[92%] xl:w-[80%]"
                             }`}
                     >
                         <nav className="relative flex h-16 items-center justify-between">
@@ -305,14 +304,12 @@ function NavbarContent() {
 
                                     /* Profile Dropdown */
                                     <div ref={profileRef} className="relative hidden lg:block">
-
-                                        {/* Profile Button */}
                                         <button
                                             type="button"
                                             onClick={() => setIsProfileOpen((prev) => !prev)}
                                             aria-expanded={isProfileOpen}
                                             aria-haspopup="true"
-                                            className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-card px-2 py-1.5 transition-colors duration-200 hover:bg-muted"
+                                            className="flex cursor-pointer items-center gap-2.5 rounded-full border border-[color-mix(in_oklab,--theme(--color-secondary),black_12%)] bg-secondary px-2 py-1.5 transition duration-200 hover:brightness-95 dark:border-[color-mix(in_oklab,--theme(--color-pine),black_25%)] dark:bg-pine dark:hover:brightness-125"
                                         >
                                             <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                                                 {user.image ? (
@@ -330,57 +327,49 @@ function NavbarContent() {
                                             </div>
 
                                             <div className="hidden text-left xl:block">
-                                                <p className="max-w-30 truncate text-xs font-semibold text-foreground">
+                                                <p className="max-w-30 truncate text-xs font-semibold text-foreground dark:text-white">
                                                     {user.name}
                                                 </p>
-
-                                                <p className="text-[10px] text-muted-foreground">
+                                                <p className="text-[10px] text-muted-foreground dark:text-white/70">
                                                     {roleText}
                                                 </p>
                                             </div>
 
                                             <ChevronDown
-                                                className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isProfileOpen ? "rotate-180" : ""
+                                                className={`h-4 w-4 text-muted-foreground transition-transform duration-200 dark:text-white/70 ${isProfileOpen ? "rotate-180" : ""
                                                     }`}
                                             />
                                         </button>
 
-                                        {/* Profile Dropdown Content */}
                                         {isProfileOpen && (
-                                            <div className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border border-border bg-popover p-1 shadow-(--shadow-pop)">
-
-                                                {/* User Information */}
+                                            <div className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-[color-mix(in_oklab,--theme(--color-secondary),black_12%)] bg-background p-1 dark:border-[color-mix(in_oklab,--theme(--color-pine),black_25%)] dark:bg-[color-mix(in_oklab,--theme(--color-pine),white_10%)] shadow-(--shadow-pop)">
                                                 <div className="border-b border-border px-3 py-2">
-                                                    <p className="truncate text-sm font-semibold text-foreground">
+                                                    <p className="truncate text-sm font-semibold text-foreground dark:text-white">
                                                         {user.name}
                                                     </p>
-
-                                                    <p className="mt-1 truncate text-xs text-muted-foreground">
+                                                    <p className="mt-1 truncate text-xs text-muted-foreground dark:text-white/70">
                                                         {user.email}
                                                     </p>
-
-                                                    <span className="mt-1.5 inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-medium text-brand-text">
+                                                    <span className="mt-1.5 inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-brand-text dark:bg-pine">
                                                         {roleText}
                                                     </span>
                                                 </div>
 
-                                                {/* Dashboard */}
                                                 <Link
                                                     href={`/dashboard/${role}`}
                                                     prefetch={false}
                                                     onClick={closeMenus}
-                                                    className="mt-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                                                    className="mt-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary dark:text-white dark:hover:bg-pine"
                                                 >
                                                     <LayoutDashboard className="h-4 w-4 text-brand-text" />
                                                     Dashboard
                                                 </Link>
 
-                                                {/* Profile */}
                                                 <Link
-                                                    href={`/dashboard/update-profile`}
+                                                    href="/dashboard/update-profile"
                                                     prefetch={false}
                                                     onClick={closeMenus}
-                                                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                                                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary dark:text-white dark:hover:bg-pine"
                                                 >
                                                     <UserRound className="h-4 w-4 text-muted-foreground" />
                                                     Update Profile
@@ -388,7 +377,6 @@ function NavbarContent() {
 
                                                 <div className="my-1 border-t border-border" />
 
-                                                {/* Logout */}
                                                 <button
                                                     type="button"
                                                     onClick={handleSignOut}
@@ -412,7 +400,6 @@ function NavbarContent() {
                                         >
                                             Login
                                         </Link>
-
                                         <Link
                                             href="/signup"
                                             prefetch={false}
@@ -443,141 +430,127 @@ function NavbarContent() {
                             </div>
                         </nav>
                     </div>
+                </div>
 
-                    {/* Mobile Navigation
-                        "invisible" when closed so hidden links can't be reached with Tab */}
-                    <div
-                        aria-hidden={!isMobileMenuOpen}
-                        className={`grid transition-all duration-300 ease-in-out lg:hidden ${isMobileMenuOpen
-                            ? "visible grid-rows-[1fr] opacity-100"
-                            : "invisible grid-rows-[0fr] opacity-0"
-                            }`}
-                    >
-                        <div className="overflow-hidden">
-                            <div className={`mx-auto w-[92%] space-y-3 pb-5 pt-3 ${isScrolled ? "border-t border-border" : ""}`}>
+                {/* Mobile Navigation: separate card below the navbar
+                    "invisible" when closed so hidden links can't be reached with Tab */}
+                <div
+                    aria-hidden={!isMobileMenuOpen}
+                    className={`absolute inset-x-0 top-full mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] w-[96%] max-w-5xl overflow-y-auto rounded-3xl border border-border bg-background shadow-(--shadow-pop) transition-all duration-300 ease-out lg:hidden ${isMobileMenuOpen
+                        ? "visible translate-y-0 opacity-100"
+                        : "invisible -translate-y-2 opacity-0"
+                        }`}
+                >
+                    <div className="space-y-3 p-4">
+                        <nav className="flex flex-col gap-1">
+                            {navItems.map((item) => {
+                                const isActive = isActiveRoute(item.href);
 
-                                {/* Mobile Navigation Links */}
-                                <nav className="flex flex-col gap-1">
-                                    {navItems.map((item) => {
-                                        const isActive = isActiveRoute(item.href);
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        prefetch={false}
+                                        onClick={closeMenus}
+                                        aria-current={isActive ? "page" : undefined}
+                                        className={`group flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${isActive
+                                            ? "bg-primary-soft text-brand-text"
+                                            : "text-foreground hover:bg-muted"
+                                            }`}
+                                    >
+                                        {item.label}
+                                        <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                    </Link>
+                                );
+                            })}
+                        </nav>
 
-                                        return (
-                                            <Link
-                                                key={item.href}
-                                                href={item.href}
-                                                prefetch={false}
-                                                onClick={closeMenus}
-                                                aria-current={isActive ? "page" : undefined}
-                                                className={`group flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium transition-colors duration-200 ${isActive
-                                                    ? "bg-orange-100 text-orange-700 dark:bg-emerald-900/40 dark:text-amber-400"
-                                                    : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white"
-                                                    }`}
-                                            >
-                                                {item.label}
-
-                                                <ChevronRight
-                                                    className={`h-4 w-4 transition-transform duration-200 ${isActive
-                                                        ? "translate-x-1 text-orange-700 dark:text-amber-400"
-                                                        : "group-hover:translate-x-1 group-hover:text-orange-700 dark:group-hover:text-amber-400"
-                                                        }`}
-                                                />
-                                            </Link>
-                                        );
-                                    })}
-                                </nav>
-
-                                {/* Mobile Account Section (profile card + actions) - Only for Logged-in Users */}
-                                {mounted && !isPending && isAuthenticated && user && (
-                                    <div className="space-y-3 border-t border-border pt-4">
-                                        <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
-                                            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                                                {user.image ? (
-                                                    <Image
-                                                        src={user.image}
-                                                        alt={user.name || "User Avatar"}
-                                                        width={44}
-                                                        height={44}
-                                                        referrerPolicy="no-referrer"
-                                                        className="h-full w-full object-cover"
-                                                    />
-                                                ) : (
-                                                    userInitials
-                                                )}
-                                            </div>
-
-                                            <div className="min-w-0 flex-1">
-                                                <p className="truncate text-sm font-semibold text-foreground">
-                                                    {user.name}
-                                                </p>
-
-                                                <p className="truncate text-xs text-muted-foreground">
-                                                    {user.email}
-                                                </p>
-
-                                                <span className="mt-1 inline-flex items-center rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-medium text-brand-text">
-                                                    {roleText}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="grid grid-cols-2 gap-2">
-                                            <Link
-                                                href={`/dashboard/${role}`}
-                                                prefetch={false}
-                                                onClick={closeMenus}
-                                                className="flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-                                            >
-                                                <LayoutDashboard className="h-4 w-4 text-brand-text" />
-                                                Dashboard
-                                            </Link>
-
-                                            <Link
-                                                href={`/dashboard/${role}/profile`}
-                                                prefetch={false}
-                                                onClick={closeMenus}
-                                                className="flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-                                            >
-                                                <UserRound className="h-4 w-4 text-muted-foreground" />
-                                                Profile
-                                            </Link>
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            onClick={handleSignOut}
-                                            disabled={isSigningOut}
-                                            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-danger/30 px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50"
-                                        >
-                                            <LogOut className="h-4 w-4" />
-                                            {isSigningOut ? "Logging out..." : "Logout"}
-                                        </button>
+                        {/* Logged-in Users */}
+                        {mounted && !isPending && isAuthenticated && user && (
+                            <div className="space-y-3 border-t border-border pt-4">
+                                <div className="flex items-center gap-3 rounded-2xl border border-[color-mix(in_oklab,--theme(--color-secondary),black_12%)] bg-secondary p-3 dark:border-[color-mix(in_oklab,--theme(--color-pine),black_25%)] dark:bg-pine">
+                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                                        {user.image ? (
+                                            <Image
+                                                src={user.image}
+                                                alt={user.name || "User Avatar"}
+                                                width={44}
+                                                height={44}
+                                                referrerPolicy="no-referrer"
+                                                className="h-full w-full object-cover"
+                                            />
+                                        ) : (
+                                            userInitials
+                                        )}
                                     </div>
-                                )}
 
-                                {/* Mobile Authentication - Only for Guests */}
-                                {mounted && !isPending && (!isAuthenticated || !user) && (
-                                    <div className="grid grid-cols-2 gap-2 border-t border-border pt-4">
-                                        <Link
-                                            href="/signin"
-                                            prefetch={false}
-                                            onClick={closeMenus}
-                                            className="flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-                                        >
-                                            Login
-                                        </Link>
-
-                                        <Link
-                                            href="/signup"
-                                            prefetch={false}
-                                            onClick={closeMenus}
-                                            className="flex items-center justify-center rounded-lg border border-transparent bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover dark:text-stone-900"
-                                        >
-                                            Register
-                                        </Link>
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate text-sm font-semibold text-foreground dark:text-white">
+                                            {user.name}
+                                        </p>
+                                        <p className="truncate text-xs text-muted-foreground dark:text-white/70">
+                                            {user.email}
+                                        </p>
+                                        <span className="mt-1 inline-flex rounded-full bg-background px-2 py-0.5 text-[10px] font-medium text-brand-text">
+                                            {roleText}
+                                        </span>
                                     </div>
-                                )}
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-2">
+                                    <Link
+                                        href={`/dashboard/${role}`}
+                                        prefetch={false}
+                                        onClick={closeMenus}
+                                        className="flex items-center justify-center gap-2 rounded-full border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                                    >
+                                        <LayoutDashboard className="h-4 w-4 text-brand-text" />
+                                        Dashboard
+                                    </Link>
+                                    <Link
+                                        href="/dashboard/update-profile"
+                                        prefetch={false}
+                                        onClick={closeMenus}
+                                        className="flex items-center justify-center gap-2 rounded-full border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                                    >
+                                        <UserRound className="h-4 w-4 text-muted-foreground" />
+                                        Profile
+                                    </Link>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={handleSignOut}
+                                    disabled={isSigningOut}
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-danger/30 px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <LogOut className="h-4 w-4" />
+                                    {isSigningOut ? "Logging out..." : "Logout"}
+                                </button>
                             </div>
-                        </div>
+                        )}
+
+                        {/* Guests */}
+                        {mounted && !isPending && (!isAuthenticated || !user) && (
+                            <div className="grid grid-cols-2 gap-2 border-t border-border pt-4">
+                                <Link
+                                    href="/signin"
+                                    prefetch={false}
+                                    onClick={closeMenus}
+                                    className="flex items-center justify-center rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                                >
+                                    Login
+                                </Link>
+                                <Link
+                                    href="/signup"
+                                    prefetch={false}
+                                    onClick={closeMenus}
+                                    className="flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                                >
+                                    Register
+                                </Link>
+                            </div>
+                        )}
                     </div>
                 </div>
             </header>

@@ -47,14 +47,14 @@ function Ring({ items }: { items: Category[] }) {
   const step = 360 / Math.max(items.length, 1)
 
   return (
-    <div className="relative mx-auto h-[250px] w-full [perspective:1400px] sm:h-[310px]">
+    <div className="relative mx-auto h-[210px] w-full [perspective:1400px] sm:h-[260px]">
       <div
         className="absolute inset-0 [transform-style:preserve-3d]"
         style={{ transform: "rotateX(-6deg)" }}
       >
         <motion.div
           style={{ rotateY: rotate, transformStyle: "preserve-3d" }}
-          className="absolute left-1/2 top-1/2 -ml-[72px] -mt-[96px] h-[192px] w-[144px] [--r:190px] sm:-ml-[88px] sm:-mt-[115px] sm:h-[230px] sm:w-[176px] sm:[--r:310px]"
+          className="absolute left-1/2 top-1/2 -ml-[60px] -mt-[80px] h-[160px] w-[120px] [--r:160px] sm:-ml-[77px] sm:-mt-[100px] sm:h-[200px] sm:w-[154px] sm:[--r:270px]"
         >
           {items.map((c, i) => (
             <article
@@ -66,13 +66,13 @@ function Ring({ items }: { items: Category[] }) {
                 src={c.image}
                 alt={c.name}
                 fill
-                sizes="176px"
+                sizes="154px"
                 className="object-cover"
                 priority={i < 2}
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
-                <h3 className="text-base font-bold leading-tight">{c.name}</h3>
+              <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                <h3 className="text-sm font-bold leading-tight sm:text-base">{c.name}</h3>
                 <p className="mt-0.5 text-xs text-white/70">{c.packageCount} packages</p>
               </div>
             </article>
@@ -85,13 +85,13 @@ function Ring({ items }: { items: Category[] }) {
 
 export default function HeroSection({ categories }: { categories: Category[] }) {
   return (
-    <section className="px-2 pb-2 sm:px-4">
+    <section className="px-2 pt-1 pb-2 sm:px-4">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-secondary text-foreground dark:bg-pine dark:text-white">
         {/* backdrop glow */}
         <div className="absolute left-1/2 top-[60%] -z-10 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/30 blur-[130px] dark:bg-saffron/20" />
 
-        <div className="mx-auto w-[92%] max-w-4xl pt-10 text-center sm:pt-14">
-          <h1 className="text-4xl font-extrabold leading-[1.04] sm:text-6xl lg:text-7xl">
+        <div className="mx-auto w-[92%] max-w-4xl pt-7 text-center sm:pt-8">
+          <h1 className="text-4xl font-extrabold leading-[1.04] sm:text-6xl">
             <Line delay={0.1}>Make every gathering</Line>
             <Line delay={0.22}>
               <span className="text-primary">taste special.</span>
@@ -102,7 +102,7 @@ export default function HeroSection({ categories }: { categories: Category[] }) 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg dark:text-white/70"
+            className="mx-auto mt-3 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg dark:text-white/70"
           >
             Compare catering packages, see every dish and the price per person,
             then book your event. You pay only after the food is served.
@@ -112,7 +112,7 @@ export default function HeroSection({ categories }: { categories: Category[] }) 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-3"
+            className="mt-5 flex flex-wrap items-center justify-center gap-3"
           >
             <Link
               href="/packages"
@@ -137,7 +137,7 @@ export default function HeroSection({ categories }: { categories: Category[] }) 
           <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none" aria-hidden>
             <Marquee duration={60} gap="3rem">
               {["Weddings", "Birthdays", "Corporate", "Outdoor", "Family"].map((t) => (
-                <span key={t} className="outline-text font-heading text-[5.5rem] font-extrabold leading-none sm:text-[8.5rem]">
+                <span key={t} className="outline-text font-heading text-[4.5rem] font-extrabold leading-none sm:text-[7rem]">
                   {t}
                 </span>
               ))}
