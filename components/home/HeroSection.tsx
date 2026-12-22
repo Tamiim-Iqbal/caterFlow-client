@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion"
@@ -10,6 +10,8 @@ import Marquee from "@/components/shared/Marquee"
 import type { Category } from "@/types/category"
 
 const ease = [0.16, 1, 0.3, 1] as const
+
+const RING_DURATION = 30 // 1 bar puro ghurte koto second (kom = fast)
 
 /** One masked line that slides up into place */
 function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
@@ -27,30 +29,25 @@ function Line({ children, delay }: { children: React.ReactNode; delay: number })
   )
 }
 
-/** 3D carousel: cards sit on a ring that keeps turning; hover pauses it */
+/** 3D carousel: cards sit on a ring that keeps turning */
 function Ring({ items }: { items: Category[] }) {
   const rotate = useMotionValue(0)
   const reduce = useReducedMotion()
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (reduce || paused) return
+    if (reduce) return
     const controls = animate(rotate, rotate.get() + 360, {
-      duration: 50,
+      duration: RING_DURATION,
       ease: "linear",
       repeat: Infinity,
     })
     return () => controls.stop()
-  }, [reduce, paused, rotate])
+  }, [reduce, rotate])
 
   const step = 360 / Math.max(items.length, 1)
 
   return (
-    <div
-      className="relative mx-auto h-[250px] w-full [perspective:1400px] sm:h-[310px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div className="relative mx-auto h-[250px] w-full [perspective:1400px] sm:h-[310px]">
       <div
         className="absolute inset-0 [transform-style:preserve-3d]"
         style={{ transform: "rotateX(-6deg)" }}
