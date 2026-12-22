@@ -218,7 +218,7 @@ export default function HowItWorks() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
 
   return (
-    <section id="how-it-works" className="section-container py-20 sm:py-28">
+    <section id="how-it-works" className="section-container pt-8 pb-20 sm:pt-5 sm:pb-28">
       <div className="max-w-2xl">
         <h2 className="text-4xl font-extrabold sm:text-6xl">How CaterFlow works</h2>
         <p className="mt-5 text-lg text-muted-foreground">

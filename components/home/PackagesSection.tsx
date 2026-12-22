@@ -104,15 +104,15 @@ export default function PackagesSection() {
     <section className="section-container pb-20 sm:pb-28">
       <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <h2 className="max-w-xl text-4xl font-extrabold sm:text-6xl">
-          Featured catering packages
+          <span className="text-primary">Featured</span> catering packages
         </h2>
 
         <Link
-          href="/packages"
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition hover:bg-muted"
-        >
-          View All Packages <ArrowUpRight size={17} />
-        </Link>
+  href="/packages"
+  className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+>
+  View All Packages <ArrowUpRight size={17} className="shrink-0" />
+</Link>
       </div>
 
       <Suspense fallback={<PackagesSkeleton />}>

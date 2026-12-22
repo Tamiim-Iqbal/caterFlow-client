@@ -1,3 +1,4 @@
+
 import HeroSection from "@/components/home/HeroSection"
 import MarqueeBand from "@/components/home/MarqueeBand"
 import HowItWorks from "@/components/home/HowItWorks"
@@ -6,11 +7,13 @@ import PackagesSection from "@/components/home/PackagesSection"
 import WhyChooseUs from "@/components/home/WhyChooseUs"
 import TestimonialsSection from "@/components/home/TestimonialsSection"
 import CTASection from "@/components/home/CTASection"
-import { getCategories, getTestimonials } from "@/lib/api/home"
+
+import { getPopularCategories } from "@/lib/api/home/popularCategories"
+import { getTestimonials } from "@/lib/api/home/testimonials"
 
 export default async function Home() {
   const [categories, testimonials] = await Promise.all([
-    getCategories(),
+    getPopularCategories(),
     getTestimonials(),
   ])
 
@@ -18,9 +21,9 @@ export default async function Home() {
     <main>
       <HeroSection categories={categories} />
       <MarqueeBand />
-      <HowItWorks />
       <CategoriesSection categories={categories} />
       <PackagesSection />
+      <HowItWorks />
       <WhyChooseUs />
       <TestimonialsSection testimonials={testimonials} />
       <CTASection />

@@ -1,4 +1,6 @@
-const BASE_URL = process.env.BASE_URL
+import type { Testimonial } from "@/types/testimonial"
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 
 export const getTestimonials = async () => {
   const response = await fetch(`${BASE_URL}/testimonials`)
@@ -9,5 +11,7 @@ export const getTestimonials = async () => {
     )
   }
 
-  return response.json()
+  const result: { data: Testimonial[] } = await response.json()
+
+  return result.data
 }

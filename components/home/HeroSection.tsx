@@ -7,7 +7,7 @@ import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion
 import { ArrowRight } from "lucide-react"
 
 import Marquee from "@/components/shared/Marquee"
-import type { Category } from "@/types/home"
+import type { Category } from "@/types/category"
 
 const ease = [0.16, 1, 0.3, 1] as const
 
