@@ -366,13 +366,13 @@ function NavbarContent() {
                                                 </Link>
 
                                                 <Link
-                                                    href="/dashboard/update-profile"
+                                                    href="/dashboard/profile"
                                                     prefetch={false}
                                                     onClick={closeMenus}
                                                     className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary dark:text-white dark:hover:bg-pine"
                                                 >
                                                     <UserRound className="h-4 w-4 text-muted-foreground" />
-                                                    Update Profile
+                                                    Profile
                                                 </Link>
 
                                                 <div className="my-1 border-t border-border" />

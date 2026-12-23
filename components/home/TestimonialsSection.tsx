@@ -8,7 +8,7 @@ import { SearchX, Star } from "lucide-react"
 import type { Testimonial } from "@/types/testimonial"
 
 const SLIDE_DURATION = 1600
-const SLIDE_DELAY = 6000
+const SLIDE_DELAY = 5500
 
 function Card({
   t,
