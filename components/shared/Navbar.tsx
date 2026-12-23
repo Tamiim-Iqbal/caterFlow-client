@@ -81,6 +81,7 @@ function NavbarContent() {
     // Role
     const role: string = user?.userRole || "customer";
     const roleText = roleLabel[role] ?? role;
+    const profileHref = role === "admin" ? "/dashboard/admin" : `/dashboard/${role}/profile`;
 
     // Active Route
     const isActiveRoute = (href: string) =>
@@ -311,7 +312,7 @@ function NavbarContent() {
                                             aria-haspopup="true"
                                             className="flex cursor-pointer items-center gap-2.5 rounded-full border border-[color-mix(in_oklab,--theme(--color-secondary),black_12%)] bg-secondary px-2 py-1.5 transition duration-200 hover:brightness-95 dark:border-[color-mix(in_oklab,--theme(--color-pine),black_25%)] dark:bg-pine dark:hover:brightness-125"
                                         >
-                                            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                                            <div className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-foreground/30 text-xs font-semibold ${user.image ? "" : "bg-primary text-primary-foreground"}`}>
                                                 {user.image ? (
                                                     <Image
                                                         src={user.image}
@@ -366,7 +367,7 @@ function NavbarContent() {
                                                 </Link>
 
                                                 <Link
-                                                    href="/dashboard/profile"
+                                                    href={profileHref}
                                                     prefetch={false}
                                                     onClick={closeMenus}
                                                     className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary dark:text-white dark:hover:bg-pine"
@@ -469,7 +470,7 @@ function NavbarContent() {
                         {mounted && !isPending && isAuthenticated && user && (
                             <div className="space-y-3 border-t border-border pt-4">
                                 <div className="flex items-center gap-3 rounded-2xl border border-[color-mix(in_oklab,--theme(--color-secondary),black_12%)] bg-secondary p-3 dark:border-[color-mix(in_oklab,--theme(--color-pine),black_25%)] dark:bg-pine">
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-foreground/30 text-sm font-semibold ${user.image ? "" : "bg-primary text-primary-foreground"}`}>
                                         {user.image ? (
                                             <Image
                                                 src={user.image}
@@ -508,7 +509,7 @@ function NavbarContent() {
                                         Dashboard
                                     </Link>
                                     <Link
-                                        href="/dashboard/update-profile"
+                                        href={profileHref}
                                         prefetch={false}
                                         onClick={closeMenus}
                                         className="flex items-center justify-center gap-2 rounded-full border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"

@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { client, db } from "./mongodb";
 
@@ -23,6 +24,24 @@ export const auth = betterAuth({
         required: false,
         defaultValue: "customer",
         input: false,
+      },
+      // user nije update korte parbe
+      phone: { type: "string", required: false },
+      address: { type: "string", required: false },
+    },
+  },
+
+  // phone server-side validation
+  databaseHooks: {
+    user: {
+      update: {
+        before: async (data) => {
+          const phone = (data as { phone?: string }).phone;
+          if (phone && !/^(\+?88)?01[3-9]\d{8}$/.test(phone)) {
+            throw new APIError("BAD_REQUEST", { message: "Enter a valid phone number" });
+          }
+          return { data };
+        },
       },
     },
   },
