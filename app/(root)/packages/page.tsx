@@ -1,11 +1,10 @@
-import React from 'react';
+import { Suspense } from "react";
+import AllPackages from "./AllPackages";
 
-const PackagesPage = () => {
-    return (
-        <div>
-            Packages Page
-        </div>
-    );
-};
-
-export default PackagesPage;
+export default function PackagesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <AllPackages />
+    </Suspense>
+  );
+}

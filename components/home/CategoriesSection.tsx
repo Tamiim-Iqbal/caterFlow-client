@@ -53,7 +53,7 @@ export default function CategoriesSection({
           return (
             <Link
               key={c._id}
-              href={`/packages?category=${c.slug}`}
+              href={`/packages?category=${encodeURIComponent(c.name)}`}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               className={`group relative h-64 overflow-hidden rounded-3xl bg-pine lg:h-auto lg:min-w-0 lg:transition-[flex] lg:duration-500 lg:ease-out ${
