@@ -38,6 +38,11 @@ export default function PackagesDetails({ id }: { id: string }) {
     getPackage(id).then(setPkg).catch((e) => setError(e.message));
   }, [id]);
 
+  // Start at the top once the package has loaded
+  useEffect(() => {
+    if (pkg) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pkg]);
+
   if (!pkg)
     return (
       <main className="section-container min-h-[60vh] py-12">
