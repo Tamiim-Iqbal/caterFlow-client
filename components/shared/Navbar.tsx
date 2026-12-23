@@ -81,7 +81,7 @@ function NavbarContent() {
     // Role
     const role: string = user?.userRole || "customer";
     const roleText = roleLabel[role] ?? role;
-    const profileHref = role === "admin" ? "/dashboard/admin" : `/dashboard/${role}/profile`;
+    const profileHref = "/dashboard/profile";
 
     // Active Route
     const isActiveRoute = (href: string) =>

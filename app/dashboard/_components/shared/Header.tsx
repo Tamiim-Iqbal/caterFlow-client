@@ -39,7 +39,7 @@ export default function Header({ role, user, onOpenMobile }: Props) {
           </button>
           <div className="hidden h-9 w-px bg-border sm:block" />
 
-          <Link href={role === "admin" ? "/dashboard/admin" : `/dashboard/${role}/profile`} title="Profile"
+          <Link href="/dashboard/profile" title="Profile"
             className="group flex items-center gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-muted sm:gap-3 sm:pl-2">
             <UserAvatar name={user.name} image={user.image} size={40} />
             <span className="hidden max-w-[150px] truncate text-xs font-bold transition-colors group-hover:text-primary sm:block">
