@@ -25,9 +25,9 @@ import toast from "react-hot-toast";
 
 const navItems = [
     { label: "Home", href: "/" },
-    { label: "Catering Packages", href: "/packages" },
+    { label: "Catering Services", href: "/packages" },
     { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/#footer" },
+    { label: "Contact", href: "/contact" },
 ];
 
 const roleLabel: Record<string, string> = {

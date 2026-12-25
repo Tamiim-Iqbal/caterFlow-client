@@ -21,7 +21,7 @@ export default function CTASection() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/register"
+            href="/signup"
             className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-emerald-900 transition hover:bg-emerald-50"
           >
             Become a Catering Partner
