@@ -31,8 +31,9 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
     const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
     const [error, setError] = useState("");
     const [sent, setSent] = useState<Record<string, string>>({});
-    const [tomorrow] = useState(() =>
-        new Date(Date.now() + 86400000).toLocaleDateString("en-CA")
+    // Bangladesh er ajker date, same day booking allowed
+    const [today] = useState(() =>
+        new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" })
     );
 
     useEffect(() => {
@@ -132,7 +133,7 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
                             </p>
                         )}
                         <label className="block">Event date <span className="text-red-500">*</span>
-                            <input name="eventDate" type="date" min={tomorrow} required className={field} />
+                            <input name="eventDate" type="date" min={today} required className={field} />
                         </label>
                         <label className="block">Guests <span className="text-red-500">*</span>
                             <input name="guests" type="number" min={pkg.minGuests} required value={guests}
