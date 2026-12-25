@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Send, X } from "lucide-react";
+import Link from "next/link";
+import { motion } from "motion/react";
+import toast from "react-hot-toast";
+import { Check, Send, X } from "lucide-react";
+import { useAuth } from "@/app/context/AuthContext";
 import { createBooking } from "@/lib/api/packages/packages";
 import type { CateringPackage } from "@/types/package";
 
@@ -19,10 +23,14 @@ const cancelButton =
     "flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border px-5 text-sm font-semibold transition hover:border-red-500 hover:bg-red-500/10 hover:text-red-500";
 
 export default function BookPackageDialog({ pkg, name, email, onClose }: Props) {
+    // phone ar address profile theke ashe
+    const { user } = useAuth();
+    const phone = user?.phone ?? "";
     const ref = useRef<HTMLDialogElement>(null);
     const [guests, setGuests] = useState(String(pkg.minGuests));
     const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
     const [error, setError] = useState("");
+    const [sent, setSent] = useState<Record<string, string>>({});
     const [tomorrow] = useState(() =>
         new Date(Date.now() + 86400000).toLocaleDateString("en-CA")
     );
@@ -40,7 +48,9 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
         setError("");
         try {
             await createBooking({ ...values, packageId: pkg._id, customerName: name, customerEmail: email });
+            setSent(values);
             setStatus("done");
+            toast.success("Booking request sent successfully!");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Booking failed");
             setStatus("idle");
@@ -64,29 +74,63 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
                     <X size={20} aria-hidden />
                 </button>
 
-                <h2 id="book-title" className="pr-10 text-xl font-bold">Book {pkg.name}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                    Send your booking details directly to {pkg.businessName}.
-                </p>
-
                 {status === "done" ? (
-                    <>
-                        <p className="mt-5">Booking request sent. It is now pending.</p>
-                        <div className="mt-5 flex justify-end">
-                            <button type="button" onClick={close} className={cancelButton}>
-                                <X size={16} aria-hidden />
-                                Close
-                            </button>
-                        </div>
-                    </>
+                    <div role="status" className="pt-6 text-center">
+                        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}
+                            transition={{ type: "spring", stiffness: 220, damping: 14 }}
+                            className="mx-auto flex size-20 items-center justify-center rounded-full bg-emerald-500/15">
+                            <span className="flex size-14 items-center justify-center rounded-full bg-emerald-600 text-white">
+                                <Check size={32} strokeWidth={3} aria-hidden />
+                            </span>
+                        </motion.div>
+
+                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+                            <h2 id="book-title" className="mt-4 text-2xl font-extrabold">Request sent successfully!</h2>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                {pkg.businessName} will review your request. No payment is needed now.
+                            </p>
+
+                            <dl className="mt-5 space-y-2 rounded-2xl border border-border bg-[#f3f8f4] p-4 text-left text-sm dark:bg-background">
+                                {[
+                                    ["Package", pkg.name],
+                                    ["Event date", sent.eventDate],
+                                    ["Guests", sent.guests],
+                                    ["Venue", sent.venue],
+                                    ["Total", `৳${(Number(sent.guests) * pkg.pricePerPerson).toLocaleString("en-US")}`],
+                                    ["Status", "Pending"],
+                                ].map(([key, value]) => (
+                                    <div key={key} className="flex justify-between gap-4">
+                                        <dt className="text-muted-foreground">{key}</dt>
+                                        <dd className="break-words text-right font-semibold">{value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+
+                            <div className="mt-5 flex gap-3">
+                                <button type="button" onClick={close} className={cancelButton}>Close</button>
+                                <Link href="/dashboard/customer/bookings"
+                                    className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover">
+                                    View my bookings
+                                </Link>
+                            </div>
+                        </motion.div>
+                    </div>
                 ) : (
+                    <>
+                        <h2 id="book-title" className="pr-10 text-xl font-bold">Book {pkg.name}</h2>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Send your booking details directly to {pkg.businessName}.
+                        </p>
                     <form onSubmit={submit} className="mt-5 space-y-3 text-sm">
-                        <label className="block">Phone <span className="text-red-500">*</span>
-                            <input name="phone" type="tel" required placeholder="01XXXXXXXXX"
-                                pattern="(\+?88)?01[3-9][0-9]{8}"
-                                title="Enter a valid Bangladeshi mobile number, e.g. 01712345678"
-                                className={field} />
+                        <label className="block">Phone
+                            <input value={phone} readOnly placeholder="No phone number in your profile"
+                                className={`${field} !cursor-not-allowed opacity-70`} />
                         </label>
+                        {!phone && (
+                            <p className="text-red-500">
+                                Add a phone number in <Link href="/dashboard/customer/profile" className="font-semibold underline">your profile</Link> to book.
+                            </p>
+                        )}
                         <label className="block">Event date <span className="text-red-500">*</span>
                             <input name="eventDate" type="date" min={tomorrow} required className={field} />
                         </label>
@@ -95,7 +139,7 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
                                 onChange={(e) => setGuests(e.target.value)} className={field} />
                         </label>
                         <label className="block">Venue address <span className="text-red-500">*</span>
-                            <input name="venue" required pattern=".*\S.*"
+                            <input name="venue" required defaultValue={user?.address ?? ""} pattern=".*\S.*"
                                 title="Enter the venue address" className={field} />
                         </label>
                         <label className="block">Note (optional)
@@ -111,13 +155,14 @@ export default function BookPackageDialog({ pkg, name, email, onClose }: Props) 
                                 <X size={16} aria-hidden />
                                 Cancel
                             </button>
-                            <button type="submit" disabled={status === "sending"}
+                            <button type="submit" disabled={status === "sending" || !phone}
                                 className="flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
                                 <Send size={16} aria-hidden />
                                 {status === "sending" ? "Sending..." : "Send booking request"}
                             </button>
                         </div>
                     </form>
+                    </>
                 )}
             </div>
         </dialog>
