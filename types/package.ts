@@ -19,6 +19,7 @@ export type CateringPackage = {
     name: string;
     description: string;
     foodCategory: FoodCategory;
+    image?: string;
   }[];
   businessName: string;
   managerName: string;
