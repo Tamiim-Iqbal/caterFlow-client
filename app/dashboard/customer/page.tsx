@@ -1,11 +1,5 @@
-import React from 'react';
+import Overview from "@/app/dashboard/_components/views/Overview";
 
-const CustomerPage = () => {
-    return (
-        <div>
-            Customer Page
-        </div>
-    );
-};
-
-export default CustomerPage;
+export default function Page() {
+  return <Overview role="customer" />;
+}

@@ -1,11 +1,5 @@
-import React from 'react';
+import Overview from "@/app/dashboard/_components/views/Overview";
 
-const ManagerPage = () => {
-    return (
-        <div>
-            Manager Page
-        </div>
-    );
-};
-
-export default ManagerPage;
+export default function Page() {
+  return <Overview role="manager" />;
+}
