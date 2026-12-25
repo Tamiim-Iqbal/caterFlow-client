@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Menu, Moon, Sun } from "lucide-react";
+import NotificationBell from "./NotificationBell";
 import UserAvatar from "./UserAvatar";
 import type { DashboardRole } from "./dashboard-config";
 
@@ -37,6 +38,7 @@ export default function Header({ role, user, onOpenMobile }: Props) {
             <Sun size={19} className="hidden dark:block" />
             <Moon size={19} className="dark:hidden" />
           </button>
+          <NotificationBell />
           <div className="hidden h-9 w-px bg-border sm:block" />
 
           <Link href="/dashboard/profile" title="Profile"
