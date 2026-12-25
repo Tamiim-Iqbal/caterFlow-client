@@ -1,7 +1,7 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import { Check } from "lucide-react";
 import { api } from "@/lib/api/home/client";
@@ -17,6 +17,21 @@ export default function BookingDetail({ role }: { role: DashboardRole }) {
   const { id } = useParams<{ id: string }>();
   const { data: b, loading, error, reload } = useApi<Booking>(`/bookings/${id}`);
   const [paying, setPaying] = useState(false);
+  const returned = useSearchParams().get("payment") === "success";
+
+  // Stripe theke ferar por (ba pending thakle) server diye verify
+  const needsVerify = role === "customer" && (returned || b?.paymentStatus === "pending");
+  useEffect(() => {
+    if (!needsVerify) return;
+    api<{ status: string } | null>("/payments/verify", "POST", { bookingId: id })
+      .then((r) => {
+        if (r?.status === "paid") {
+          toast.success("Payment successful", { id: "paid" });
+          reload();
+        }
+      })
+      .catch((e: Error) => toast.error(e.message));
+  }, [needsVerify, id, reload]);
 
   const [ask, setAsk] = useState<{ message: string; path: string; body: object; done: string }>();
 
