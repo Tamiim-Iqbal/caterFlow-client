@@ -24,7 +24,8 @@ export const dashboardNavigation: Record<DashboardRole, NavItem[]> = {
     item("Dashboard Overview", "customer", LayoutDashboard),
     item("Explore Packages", "customer/packages", Package),
     item("My Bookings", "customer/bookings", CalendarCheck),
-    item("Profile", "profile", UserRound),
+    item("Payment History", "customer/payments", CreditCard),
+    item("Profile", "customer/profile", UserRound),
   ],
   manager: [
     item("Dashboard Overview", "manager", LayoutDashboard),
@@ -32,7 +33,7 @@ export const dashboardNavigation: Record<DashboardRole, NavItem[]> = {
     item("Booking Requests", "manager/bookings", CalendarCheck),
     item("Confirmed Events", "manager/events", CalendarClock),
     item("Payments & Revenue", "manager/payments", CreditCard),
-    item("Profile", "profile", UserRound),
+    item("Profile", "manager/profile", UserRound),
   ],
   admin: [
     item("Dashboard Overview", "admin", LayoutDashboard),
@@ -42,6 +43,6 @@ export const dashboardNavigation: Record<DashboardRole, NavItem[]> = {
     item("Categories", "admin/categories", Tags),
     item("All Bookings", "admin/bookings", CalendarCheck),
     item("Transactions", "admin/transactions", ReceiptText),
-    item("Profile", "profile", UserRound),
+    item("Profile", "admin/profile", UserRound),
   ],
 };

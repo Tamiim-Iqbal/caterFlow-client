@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { useAuth } from "@/app/context/AuthContext";
 import { signOut } from "@/lib/auth-client";
 import NoUserState from "./_components/NoUserState";
@@ -24,8 +25,8 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
     !!user && ["customer", "manager", "admin"].includes(section) && section !== role;
 
   useEffect(() => {
-    if (wrongSection) router.replace(`/dashboard/${role}`);
-  }, [wrongSection, role, router]);
+    if (wrongSection) router.replace("/unauthorized");
+  }, [wrongSection, router]);
 
   const handleSignOut = async () => {
     setSigningOut(true);
@@ -62,7 +63,9 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
       <div className={`transition-[margin] duration-300 ${collapsed ? "lg:ml-[116px]" : "lg:ml-[292px]"}`}>
         <Header role={role} user={user} onOpenMobile={() => setMobileOpen(true)} />
         <main className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-6 sm:px-6 lg:px-8">
-          {children}
+          <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+            {children}
+          </motion.div>
         </main>
       </div>
     </div>
