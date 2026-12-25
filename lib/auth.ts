@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { jwt } from "better-auth/plugins";
 import { APIError } from "better-auth/api";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { client, db } from "./mongodb";
@@ -8,6 +9,9 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
+
+  // Express server ei token JWKS diye verify kore
+  plugins: [jwt()],
 
   emailAndPassword: {
     enabled: true,
