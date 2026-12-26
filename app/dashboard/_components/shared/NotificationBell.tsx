@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Bell } from "lucide-react";
 import { api } from "@/lib/api/home/client";
 
-
 type Note = { _id: string; message: string; read: boolean; createdAt: string };
 
 export default function NotificationBell() {
@@ -39,10 +38,10 @@ export default function NotificationBell() {
       <AnimatePresence>
         {open && (
           <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="absolute right-0 top-12 max-h-80 w-72 overflow-y-auto rounded-2xl border border-border bg-card p-2 shadow-lg">
+            className="absolute right-0 top-12 max-h-80 w-72 space-y-2 overflow-y-auto rounded-2xl border border-border bg-card p-2 shadow-lg">
             {!notes.length && <li className="p-3 text-sm text-muted-foreground">No notifications yet.</li>}
             {notes.map((n) => (
-              <li key={n._id} className={`rounded-xl p-3 text-sm ${n.read ? "" : "bg-primary-soft"}`}>
+              <li key={n._id} className={`rounded-xl p-3 text-sm ${n.read ? "bg-muted/50" : "bg-primary-soft"}`}>
                 {n.message}
                 <p className="text-xs text-muted-foreground">{new Date(n.createdAt).toLocaleString()}</p>
               </li>
