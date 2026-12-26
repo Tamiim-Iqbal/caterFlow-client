@@ -1,4 +1,3 @@
-
 import HeroSection from "@/components/home/HeroSection"
 import MarqueeBand from "@/components/home/MarqueeBand"
 import HowItWorks from "@/components/home/HowItWorks"
@@ -19,7 +18,7 @@ export default async function Home() {
 
   return (
     <main>
-      <HeroSection categories={categories} />
+      <HeroSection />
       <MarqueeBand />
       <CategoriesSection categories={categories} />
       <PackagesSection />

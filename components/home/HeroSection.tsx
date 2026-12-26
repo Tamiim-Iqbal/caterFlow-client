@@ -1,150 +1,114 @@
-"use client"
-
-import { useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ShieldCheck, UtensilsCrossed } from "lucide-react"
 
-import Marquee from "@/components/shared/Marquee"
-import type { Category } from "@/types/category"
+import Reveal from "@/app/(root)/about/Reveal"
 
-const ease = [0.16, 1, 0.3, 1] as const
+const photo = "https://images.unsplash.com"
 
-const RING_DURATION = 30 // 1 bar puro ghurte koto second (kom = fast)
-
-/** One masked line that slides up into place */
-function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+export default function HeroSection() {
   return (
-    <span className="block overflow-hidden pb-[0.12em]">
-      <motion.span
-        className="block"
-        initial={{ y: "110%" }}
-        animate={{ y: "0%" }}
-        transition={{ duration: 0.9, delay, ease }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  )
-}
+    <section className="relative isolate overflow-hidden">
+      <div className="absolute -left-24 top-0 -z-10 size-96 rounded-full bg-emerald-400/20 blur-[120px] dark:bg-emerald-400/10" />
+      <div className="absolute -right-24 bottom-0 -z-10 size-96 rounded-full bg-orange-300/30 blur-[120px] dark:bg-amber-300/10" />
 
-/** 3D carousel: cards sit on a ring that keeps turning */
-function Ring({ items }: { items: Category[] }) {
-  const rotate = useMotionValue(0)
-  const reduce = useReducedMotion()
+      <div className="section-container grid items-center gap-12 pb-20 pt-10 sm:pb-28 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
+        {/* Text */}
+        <div>
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-text">
+              <UtensilsCrossed size={14} />
+              Catering made simple
+            </span>
+          </Reveal>
 
-  useEffect(() => {
-    if (reduce) return
-    const controls = animate(rotate, rotate.get() + 360, {
-      duration: RING_DURATION,
-      ease: "linear",
-      repeat: Infinity,
-    })
-    return () => controls.stop()
-  }, [reduce, rotate])
+          <Reveal delay={0.08}>
+            <h1 className="mt-5 text-5xl font-extrabold leading-[1.02] sm:text-7xl">
+              Make every gathering{" "}
+              <span className="text-primary">
+                taste special.
+              </span>
+            </h1>
+          </Reveal>
 
-  const step = 360 / Math.max(items.length, 1)
+          <Reveal delay={0.16}>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Compare catering packages, see every dish and the price per person,
+              then book your event. You pay only after the food is served.
+            </p>
+          </Reveal>
 
-  return (
-    <div className="relative mx-auto h-[210px] w-full [perspective:1400px] sm:h-[260px]">
-      <div
-        className="absolute inset-0 [transform-style:preserve-3d]"
-        style={{ transform: "rotateX(-6deg)" }}
-      >
-        <motion.div
-          style={{ rotateY: rotate, transformStyle: "preserve-3d" }}
-          className="absolute left-1/2 top-1/2 -ml-[60px] -mt-[80px] h-[160px] w-[120px] [--r:160px] sm:-ml-[77px] sm:-mt-[100px] sm:h-[200px] sm:w-[154px] sm:[--r:270px]"
-        >
-          {items.map((c, i) => (
-            <article
-              key={c._id}
-              className="absolute inset-0 overflow-hidden rounded-2xl border border-black/10 bg-pine-deep shadow-xl [backface-visibility:hidden] dark:border-white/15"
-              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--r))` }}
-            >
-              <Image
-                src={c.image}
-                alt={c.name}
-                fill
-                sizes="154px"
-                className="object-cover"
-                priority={i < 2}
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-                <h3 className="text-sm font-bold leading-tight sm:text-base">{c.name}</h3>
-                <p className="mt-0.5 text-xs text-white/70">{c.packageCount} packages</p>
-              </div>
-            </article>
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  )
-}
-
-export default function HeroSection({ categories }: { categories: Category[] }) {
-  return (
-    <section className="px-2 pt-1 pb-2 sm:px-4">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-secondary text-foreground dark:bg-pine dark:text-white">
-        {/* backdrop glow */}
-        <div className="absolute left-1/2 top-[60%] -z-10 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/30 blur-[130px] dark:bg-saffron/20" />
-
-        <div className="mx-auto w-[92%] max-w-4xl pt-7 text-center sm:pt-8">
-          <h1 className="text-4xl font-extrabold leading-[1.04] sm:text-6xl">
-            <Line delay={0.1}>Make every gathering</Line>
-            <Line delay={0.22}>
-              <span className="text-primary">taste special.</span>
-            </Line>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="mx-auto mt-3 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg dark:text-white/70"
-          >
-            Compare catering packages, see every dish and the price per person,
-            then book your event. You pay only after the food is served.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-3"
-          >
+          <Reveal delay={0.24} className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/packages"
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover hover:shadow-xl"
+              className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-colors duration-300 hover:bg-primary-hover hover:shadow-xl"
             >
-              Explore Catering Packages
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-300 group-hover:-rotate-45">
+              Explore Catering Services
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-primary transition-transform duration-300 group-hover:-rotate-45">
                 <ArrowRight size={17} />
               </span>
             </Link>
+
             <Link
               href="/signup"
               className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 px-6 text-sm font-bold transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
             >
               Become a Catering Partner
             </Link>
-          </motion.div>
+          </Reveal>
         </div>
 
-        {/* stage: hollow marquee text behind, 3D ring in front */}
-        <div className="relative mt-2 pb-6 sm:pb-8">
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none" aria-hidden>
-            <Marquee duration={60} gap="3rem">
-              {["Weddings", "Birthdays", "Corporate", "Outdoor", "Family"].map((t) => (
-                <span key={t} className="outline-text font-heading text-[4.5rem] font-extrabold leading-none sm:text-[7rem]">
-                  {t}
-                </span>
-              ))}
-            </Marquee>
+        {/* Photo collage */}
+        <Reveal delay={0.12}>
+          <div className="relative mx-auto h-[20rem] w-full max-w-xl sm:h-[28rem] lg:max-w-none">
+            <div className="absolute right-0 top-0 h-[68%] w-[62%] overflow-hidden rounded-[2rem] shadow-(--shadow-pop)">
+              <Image
+                src={`${photo}/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80`}
+                alt=""
+                fill
+                priority
+                sizes="(min-width:1024px) 30vw, 60vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="absolute bottom-0 left-0 h-[52%] w-[50%] overflow-hidden rounded-[2rem] border-4 border-background shadow-(--shadow-pop)">
+              <Image
+                src={`${photo}/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80`}
+                alt=""
+                fill
+                sizes="(min-width:1024px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="absolute bottom-[6%] right-[6%] h-[26%] w-[30%] overflow-hidden rounded-3xl border-4 border-background shadow-(--shadow-pop)">
+              <Image
+                src={`${photo}/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80`}
+                alt=""
+                fill
+                sizes="(min-width:1024px) 15vw, 30vw"
+                className="object-cover"
+              />
+            </div>
+
+            {/* Floating badge */}
+            <div className="absolute left-0 top-[8%] flex items-center gap-3 rounded-2xl border border-border bg-card/90 p-3 pr-4 shadow-(--shadow-pop) backdrop-blur">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                <ShieldCheck size={20} />
+              </span>
+
+              <div>
+                <p className="text-sm font-bold leading-tight">
+                  Verified partners
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Approved by our admin team
+                </p>
+              </div>
+            </div>
           </div>
-          {categories.length > 0 && <Ring items={categories} />}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
