@@ -3,7 +3,7 @@ import type { CateringPackage } from "@/types/package";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-export type PackageList = { items: CateringPackage[]; total: number; page: number; pages: number };
+export type PackageList = { items: CateringPackage[]; total: number; page: number; pages: number; businesses: string[] };
 
 export const getPackages = async (query: string, signal?: AbortSignal): Promise<PackageList> => {
   if (!BASE_URL) throw new Error("API base URL is missing.");
