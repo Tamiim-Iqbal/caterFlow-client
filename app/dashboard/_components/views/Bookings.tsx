@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Ban, CalendarX, Check, ChefHat, CircleCheckBig, CreditCard, Eye, Truck, X } from "lucide-react";
 import type { Booking } from "@/types/dashboard";
 import type { DashboardRole } from "../shared/dashboard-config";
 import { Badge, Confirm, Panel, State, Table, btn, field, ghost, label, taka } from "../ui/kit";
@@ -14,6 +15,8 @@ export const nextStep: Record<string, [string, string]> = {
 };
 
 // mode "events" = manager er confirmed events page
+const stepIcon = { confirmed: ChefHat, preparation: Truck, in_progress: CircleCheckBig };
+
 export default function Bookings({ role, mode = "all" }: { role: DashboardRole; mode?: "all" | "events" }) {
   const [filters, setFilters] = useState({ search: "", status: "", payment: "", date: "", manager: "" });
   const [confirm, setConfirm] = useState<{ message: string; run: () => void }>();
@@ -38,28 +41,28 @@ export default function Bookings({ role, mode = "all" }: { role: DashboardRole; 
     : ["pending", "confirmed", "preparation", "in_progress", "completed", "rejected", "cancelled"];
 
   const actions = (b: Booking) => (
-    <div className="flex flex-wrap gap-2">
-      <Link href={`/dashboard/${role}/bookings/${b._id}`} className={ghost}>View</Link>
+    <div className="flex flex-wrap gap-2 md:flex-nowrap md:whitespace-nowrap">
+      <Link href={`/dashboard/${role}/bookings/${b._id}`} className={ghost}><Eye size={14} />View</Link>
       {role === "manager" && b.status === "pending" && (
         <>
-          <button className={ghost} onClick={() => change(b, "status", { status: "confirmed" }, "Booking accepted")}>Accept</button>
+          <button className={ghost} onClick={() => change(b, "status", { status: "confirmed" }, "Booking accepted")}><Check size={14} />Accept</button>
           <button className={ghost} onClick={() => setConfirm({ message: "Reject this booking request?",
-            run: () => change(b, "status", { status: "rejected" }, "Booking rejected") })}>Reject</button>
+            run: () => change(b, "status", { status: "rejected" }, "Booking rejected") })}><X size={14} />Reject</button>
         </>
       )}
       {role === "manager" && nextStep[b.status] && (
         <button className={ghost} onClick={() => setConfirm({ message: `${nextStep[b.status][1]} for ${b.customerName}?`,
           run: () => change(b, "status", { status: nextStep[b.status][0] }, "Event updated") })}>
-          {nextStep[b.status][1]}
+          <StepIcon status={b.status} />{nextStep[b.status][1]}
         </button>
       )}
       {((role === "customer" && b.status === "pending") ||
         (role === "admin" && b.paymentStatus !== "paid" && !["cancelled", "rejected"].includes(b.status))) && (
         <button className={ghost} onClick={() => setConfirm({ message: "Cancel this booking? This cannot be undone.",
-          run: () => change(b, "cancel", {}, "Booking cancelled") })}>Cancel</button>
+          run: () => change(b, "cancel", {}, "Booking cancelled") })}><Ban size={14} />Cancel</button>
       )}
       {role === "customer" && b.status === "completed" && !["paid", "refunded"].includes(b.paymentStatus ?? "") && (
-        <Link href={`/dashboard/customer/bookings/${b._id}`} className={`${btn} !h-9`}>Pay now</Link>
+        <Link href={`/dashboard/customer/bookings/${b._id}`} className={`${btn} !h-9`}><CreditCard size={14} />Pay now</Link>
       )}
     </div>
   );
@@ -92,7 +95,7 @@ export default function Bookings({ role, mode = "all" }: { role: DashboardRole; 
           ))}
         </div>
       )}
-      <State loading={loading} error={error} retry={reload} empty={!rows.length && "No bookings found."}>
+      <State loading={loading} error={error} retry={reload} icon={CalendarX} hint="Try another filter, or check back later." empty={!rows.length && "No bookings found"}>
         <Table head={["Booking", "Event", "Guests", "Total", "Status", "Payment", "Actions"]}
           rows={rows.map((b) => ({ key: b._id, cells: [
             <div key="n"><p className="font-semibold">{b.packageName}</p>
@@ -107,4 +110,9 @@ export default function Bookings({ role, mode = "all" }: { role: DashboardRole; 
       {confirm && <Confirm message={confirm.message} onYes={confirm.run} onClose={() => setConfirm(undefined)} />}
     </Panel>
   );
+}
+
+export function StepIcon({ status }: { status: string }) {
+  const Icon = stepIcon[status as keyof typeof stepIcon];
+  return Icon ? <Icon size={14} /> : null;
 }
