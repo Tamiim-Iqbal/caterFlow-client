@@ -32,6 +32,22 @@ function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
 
 const loadList = (query: string) => cached(`list:${query}`, () => getPackages(query));
 
+// load na howa porjonto barte thake, data ashle asol number e gie thame
+function Count({ value }: { value?: number }) {
+  const [n, setN] = useState(value ?? 0);
+
+  useEffect(() => {
+    if (value === n) return;
+    const timer = setTimeout(
+      () => setN((c) => (value === undefined ? c + 1 : c + Math.sign(value - c))),
+      value === undefined ? 90 : 40,
+    );
+    return () => clearTimeout(timer);
+  }, [n, value]);
+
+  return <span className="tabular-nums">{n}</span>;
+}
+
 export default function AllPackages() {
   const router = useRouter();
   const params = useSearchParams();
@@ -97,7 +113,7 @@ export default function AllPackages() {
           <Image src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80"
             alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-pine-deep/70" />
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
             <p className="text-sm font-bold text-saffron">Catering services</p>
             <h1 className="mx-auto mt-1 max-w-2xl text-3xl font-extrabold sm:text-5xl">Find the right menu for your day</h1>
             <p className="mx-auto mt-2 max-w-lg text-sm text-white/80">Match your event, guest count, budget and favourite caterer.</p>
@@ -107,9 +123,7 @@ export default function AllPackages() {
                   className="flex min-w-24 flex-col-reverse items-center px-4 py-2 sm:min-w-28">
                   <dt className="text-[11px] text-white/70">{name}</dt>
                   <dd className="text-2xl font-extrabold leading-tight">
-                    {n === undefined
-                      ? <span aria-label="Loading" className="my-1 block h-5 w-7 animate-pulse rounded bg-white/30" />
-                      : n}
+                    <Count value={n} />
                   </dd>
                 </motion.div>
               ))}
