@@ -49,7 +49,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
   if (!user) return <NoUserState />;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="dashboard min-h-screen bg-background">
       <DashboardSidebar
         role={role}
         user={user}

@@ -243,3 +243,32 @@ h3 {
     animation: none;
   }
 }
+
+/* ───────── Form focus: same colour everywhere ───────── */
+input:not([type="checkbox"], [type="radio"], [type="file"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pine) 25%, transparent);
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: color-mix(in srgb, var(--foreground) 60%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+
+/* dashboard: select arrow ar number spinner nai */
+.dashboard select {
+  appearance: none;
+  cursor: pointer;
+}
+.dashboard input[type="number"] {
+  appearance: textfield;
+}
+.dashboard input[type="number"]::-webkit-inner-spin-button,
+.dashboard input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
