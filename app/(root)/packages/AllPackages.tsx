@@ -93,30 +93,33 @@ export default function AllPackages() {
   return (
     <main className="pb-16">
       <section className="px-2 pt-1 sm:px-4">
-        <div className="relative isolate overflow-hidden rounded-[2rem] px-6 pb-20 pt-14 text-center text-white sm:px-12">
+        <div className="relative isolate overflow-hidden rounded-[2rem] px-6 pb-16 pt-9 text-center text-white sm:px-12">
           <Image src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80"
             alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-pine-deep/75" />
+          <div className="absolute inset-0 -z-10 bg-pine-deep/70" />
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <p className="text-sm font-bold text-saffron">Catering services</p>
-            <h1 className="mx-auto mt-2 max-w-2xl text-4xl font-extrabold sm:text-6xl">Find the right menu for your day</h1>
-            <p className="mx-auto mt-4 max-w-lg text-white/80">Match your event, guest count, budget and favourite caterer.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-              {([[meta?.total, "packages"], [dbCategories.length || undefined, "categories"], [meta?.businesses.length, "caterers"]] as const).map(([n, name]) => (
-                <span key={name} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 backdrop-blur">
-                  {n === undefined
-                    ? <span aria-label="Loading" className="h-4 w-5 animate-pulse rounded bg-white/30" />
-                    : <strong className="text-saffron">{n}</strong>}
-                  {name}
-                </span>
+            <h1 className="mx-auto mt-1 max-w-2xl text-3xl font-extrabold sm:text-5xl">Find the right menu for your day</h1>
+            <p className="mx-auto mt-2 max-w-lg text-sm text-white/80">Match your event, guest count, budget and favourite caterer.</p>
+            <dl className="mt-5 inline-flex divide-x divide-white/20 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">
+              {([[meta?.total, "Packages"], [dbCategories.length || undefined, "Categories"], [meta?.businesses.length, "Caterers"]] as const).map(([n, name], i) => (
+                <motion.div key={name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }}
+                  className="flex min-w-24 flex-col-reverse items-center px-4 py-2 sm:min-w-28">
+                  <dt className="text-[11px] text-white/70">{name}</dt>
+                  <dd className="text-2xl font-extrabold leading-tight">
+                    {n === undefined
+                      ? <span aria-label="Loading" className="my-1 block h-5 w-7 animate-pulse rounded bg-white/30" />
+                      : n}
+                  </dd>
+                </motion.div>
               ))}
-            </div>
+            </dl>
           </motion.div>
         </div>
       </section>
 
       <div className="section-container">
-        <div className="relative z-10 -mt-9 grid gap-3 rounded-3xl border border-[#cfe0d3] bg-[#e7f0e9] p-4 shadow-lg dark:border-border dark:bg-card md:grid-cols-3 xl:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]">
+        <div className="relative z-10 -mt-9 grid gap-3 rounded-3xl border border-[#cfe0d3] bg-[#e7f0e9] p-4 shadow-lg dark:border-border dark:bg-card md:grid-cols-3 xl:grid-cols-[1.6fr_1.4fr_1.45fr_0.95fr_0.95fr_auto]">
           <input aria-label="Search" className={field} value={search}
             placeholder="Search by package or caterer"
             onChange={(e) => update("search", e.target.value)} />
@@ -140,7 +143,7 @@ export default function AllPackages() {
             <option value="price_asc">Price: low to high</option>
             <option value="price_desc">Price: high to low</option>
           </select>
-          <button className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold"
+          <button className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-[#f3f8f4] px-5 text-sm font-semibold transition hover:bg-transparent dark:bg-background dark:hover:bg-transparent"
             onClick={() => router.replace(pathname, { scroll: false })}>
             <RotateCcw size={15} aria-hidden />
             Reset
