@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { Eye, UserCheck, UserPlus, UserX } from "lucide-react";
 import type { CateringPackage } from "@/types/package";
 import type { AccountUser, Booking } from "@/types/dashboard";
 import { Badge, Confirm, Modal, Panel, State, Table, btn, field, ghost } from "../ui/kit";
@@ -25,7 +26,7 @@ export default function Users({ kind }: { kind: "manager" | "customer" }) {
       {kind === "manager" && (
         <form onSubmit={addManager} className="mb-4 flex flex-col gap-3 sm:flex-row">
           <input name="email" type="email" required aria-label="Email of registered user" placeholder="Email of a registered user" className={field} />
-          <button className={`${btn} shrink-0`}>Authorize manager</button>
+          <button className={`${btn} shrink-0`}><UserPlus size={16} />Authorize manager</button>
         </form>
       )}
       <input aria-label="Search" placeholder="Search by name or email" value={search} onChange={(e) => setSearch(e.target.value)} className={`${field} mb-4 sm:!w-72`} />
@@ -35,10 +36,10 @@ export default function Users({ kind }: { kind: "manager" | "customer" }) {
             <span key="n" className="font-semibold">{u.name}</span>, u.email,
             <Badge key="s" value={u.active === false ? "inactive" : "active"} />,
             <div key="a" className="flex flex-wrap items-center gap-2">
-              <button className={ghost} onClick={() => setViewing(u)}>View</button>
+              <button className={ghost} onClick={() => setViewing(u)}><Eye size={14} />View</button>
               <button className={ghost} onClick={() => setConfirm({ message: `${u.active === false ? "Activate" : "Deactivate"} ${u.name}?`,
                 run: () => update(u, { active: u.active === false }, "Account updated") })}>
-                {u.active === false ? "Activate" : "Deactivate"}
+                {u.active === false ? <><UserCheck size={14} />Activate</> : <><UserX size={14} />Deactivate</>}
               </button>
               <select aria-label={`Change role of ${u.name}`} value="" className={`${field} !w-auto !py-1.5`}
                 onChange={(e) => {

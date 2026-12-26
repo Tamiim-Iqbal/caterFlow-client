@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Plus } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import type { Category } from "@/types/category";
 import ImageInput from "../ui/ImageInput";
 import { Confirm, Modal, Panel, State, Table, btn, field, ghost } from "../ui/kit";
@@ -27,8 +27,8 @@ export default function Categories() {
           rows={data.map((c) => ({ key: c._id, cells: [
             <span key="n" className="font-semibold">{c.name}</span>, c.description,
             <div key="a" className="flex gap-2">
-              <button className={ghost} onClick={() => setEditing(c)}>Edit</button>
-              <button className={ghost} onClick={() => setRemoving(c)}>Delete</button>
+              <button className={ghost} onClick={() => setEditing(c)}><Pencil size={14} />Edit</button>
+              <button className={ghost} onClick={() => setRemoving(c)}><Trash2 size={14} />Delete</button>
             </div>,
           ] }))} />
       </State>
